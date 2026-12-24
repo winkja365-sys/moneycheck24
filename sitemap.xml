@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 머니체크24 — 2027 연말정산·월세 세액공제 계산기 -->
+<!-- 머니체크24 — 2027 연말정산·월세 세액공제 계산기 · 실수령액 비교기 · 지원금 진단기 · 가이드 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://winkja365-sys.github.io/moneycheck24/</loc>
@@ -8,19 +8,67 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://winkja365-sys.github.io/moneycheck24/salary-2027/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://winkja365-sys.github.io/moneycheck24/welfare-2027/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://winkja365-sys.github.io/moneycheck24/guides/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://winkja365-sys.github.io/moneycheck24/guides/monthly-rent-tax-credit.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://winkja365-sys.github.io/moneycheck24/guides/pension-irp-guide.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://winkja365-sys.github.io/moneycheck24/guides/car-tax-prepayment-2027.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://winkja365-sys.github.io/moneycheck24/guides/cash-receipt-guide.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://winkja365-sys.github.io/moneycheck24/guides/earned-income-credit-2027.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://winkja365-sys.github.io/moneycheck24/about.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://winkja365-sys.github.io/moneycheck24/contact.html</loc>
+    <loc>https://winkja365-sys.github.io/moneycheck24/privacy.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://winkja365-sys.github.io/moneycheck24/privacy.html</loc>
+    <loc>https://winkja365-sys.github.io/moneycheck24/contact.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
