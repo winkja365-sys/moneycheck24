@@ -1,6 +1,6 @@
 # 🧮 돈체크24 — 2027 연말정산·월세 세액공제 계산기 (2026년 귀속)
 
-**2026년 귀속(2027년 1~2월 정산) 기준**의 연말정산 환급금 시뮬레이터와 월세 세액공제 계산기, 그리고 SEO용 가이드·FAQ를 담은 **정적(static) 웹사이트**입니다. 빌드 도구나 백엔드가 필요 없고, 파일만 올리면 GitHub Pages·Cloudflare Pages에서 그대로 동작합니다.
+**2026년 귀속(2027년 1~2월 정산) 기준**의 연말정산 환급금 시뮬레이터와 월세 세액공제 계산기, 2027 월급 실수령액 비교기, 정부지원금 진단기, 대출 이자·월 상환액 계산기(4호기), 그리고 SEO용 가이드 15편·FAQ를 담은 **정적(static) 웹사이트**입니다. 빌드 도구나 백엔드가 필요 없고, 파일만 올리면 GitHub Pages·Cloudflare Pages에서 그대로 동작합니다.
 
 - 운영 사이트(Live): **https://doncheck24.kr/**
 - GitHub 저장소: **https://github.com/winkja365-sys/moneycheck24** (public, GitHub Pages — `main` / `/`)
@@ -15,17 +15,18 @@
 
 ```
 side-project/yearend-tax-2027/
-├── index.html        # 메인 페이지(계산기 2종 + 가이드 + FAQ + JSON-LD + AdSense 슬롯 주석)
+├── index.html        # 메인 페이지(연말정산·월세 계산기 + 가이드 + FAQ + JSON-LD + AdSense 슬롯 주석)
 ├── calculator.js     # 계산 엔진(브라우저 전역 TaxCalc2026 / Node·QuickJS module.exports 동시 지원)
 ├── privacy.html      # 개인정보처리방침 (AdSense 승인 대비)
 ├── about.html        # 소개 (AdSense 승인 대비)
 ├── contact.html      # 문의 (AdSense 승인 대비)
 ├── robots.txt        # 크롤링 규칙 + sitemap 위치
-├── sitemap.xml       # 사이트맵 (운영 URL 12개 · lastmod 2026-12-24)
+├── sitemap.xml       # 사이트맵 (운영 URL 23개 · lastmod 2026-12-24)
 ├── CNAME             # GitHub Pages 커스텀 도메인 (doncheck24.kr)
 ├── salary-2027/      # 2027 월급 실수령액·4대보험 비교기 (index.html · salary.js · tests/ · README.md)
 ├── welfare-2027/     # 2027 기준중위소득·정부지원금 진단기 (index.html · welfare.js · tests/)
-├── guides/           # 가이드 목록(index.html) + 가이드 10편 HTML
+├── loan-calculator/  # 4호기 대출 이자·월 상환액 계산기 (index.html · loan.js · tests/verify_loan.py)
+├── guides/           # 가이드 목록(index.html) + 가이드 15편 HTML (연말정산·절세·지원금·금융·세금·부동산)
 ├── tests/
 │   ├── verify.py     # 계산 엔진 검증(공식 예시 + 독립 구현 대조 300건)
 │   └── check_html.py # HTML 구조·SEO·가짜 DOM UI 렌더링 검증
@@ -91,7 +92,11 @@ python3 -m http.server 8080
 ```bash
 pip install quickjs          # JS 엔진을 Python에서 실행하기 위한 패키지 (최초 1회)
 python3 tests/verify.py      # 계산 엔진: 202 checks PASS (공식 계산표 + 독립 구현 300건 대조)
-python3 tests/check_html.py  # HTML 구조·SEO·AdSense 슬롯 + 가짜 DOM UI 렌더링: 34 checks PASS
+python3 tests/check_html.py  # HTML 구조·SEO·AdSense 슬롯 + 가짜 DOM UI 렌더링: 44 checks PASS
+python3 salary-2027/tests/verify_salary.py            # 실수령액 비교기 엔진·HTML 검증: 96 checks PASS
+python3 welfare-2027/tests/verify_welfare.py           # 지원금 진단기 엔진 검증: 349 checks PASS
+python3 welfare-2027/tests/check_welfare_html.py       # 지원금 진단기 HTML·UI 검증: 42 checks PASS
+python3 loan-calculator/tests/verify_loan.py           # 4호기 대출 계산기: 3가지 상환 공식·0%·거치기간·HTML/AdSense 검증: 83 checks PASS
 ```
 
 - `verify.py`는 ① 국세청·참고 계산표 사례(총급여 3,000만/4,000만/5,000만) ② 브리프 필수 케이스(3,600만·월세 600만 / 5,200만·연금 300만·월세 660만 / 8,500만·월세 제외) ③ 경계값·예외(총급여 0, 문턱 정확히, 한도 경계, 12개월 초과, NaN 입력 등) ④ 무작위 300건을 JS ↔ Python 독립 구현으로 대조합니다.
@@ -122,7 +127,7 @@ python3 tests/check_html.py  # HTML 구조·SEO·AdSense 슬롯 + 가짜 DOM UI 
 grep -rl "https://doncheck24.kr" --exclude-dir=.git . | xargs sed -i 's|https://doncheck24.kr|https://새도메인.com|g'
 printf '새도메인.com\n' > CNAME
 ```
-대상: `index.html`(canonical·og:url·JSON-LD), `privacy.html`, `about.html`, `contact.html`, `salary-2027/index.html`, `welfare-2027/index.html`, `guides/*.html`, `sitemap.xml`, `robots.txt`, 그리고 운영 URL을 검증하는 테스트(`tests/check_html.py`, `salary-2027/tests/verify_salary.py`, `welfare-2027/tests/check_welfare_html.py`).
+대상: `index.html`(canonical·og:url·JSON-LD), `privacy.html`, `about.html`, `contact.html`, `salary-2027/index.html`, `welfare-2027/index.html`, `loan-calculator/index.html`, `guides/*.html`, `sitemap.xml`, `robots.txt`, 그리고 운영 URL을 검증하는 테스트(`tests/check_html.py`, `salary-2027/tests/verify_salary.py`, `welfare-2027/tests/check_welfare_html.py`, `loan-calculator/tests/verify_loan.py`).
 문의 이메일은 `contact.html`·`privacy.html`·`about.html`의 `winkja365@gmail.com`을 바꿔 주세요.
 
 ### SEO 기본 세팅

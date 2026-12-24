@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>국민연금 조기노령연금 vs 연기연금 — 수령률·손익분기점 총정리 (2027) | 돈체크24</title>
+  <meta name="description" content="국민연금 조기노령연금은 1년 앞당길 때마다 6%(월 0.5%) 감액되어 최대 5년 30% 감액, 연기연금은 1년 늦출 때마다 7.2%(월 0.6%) 가산되어 최대 5년 36% 증액입니다. 출생연도별 수급개시연령, 수급 요건, 2026년 6월 17일 개정된 노령연금 감액 기준(A값+200만 원), 단순 누적 손익분기점(5년 조기 76세 8개월·5년 연기 83세 11개월)과 기초연금·건강보험 영향을 정리했습니다.">
+  <meta name="keywords" content="국민연금 조기노령연금, 국민연금 연기연금, 조기연금 감액 6%, 연기연금 가산 7.2%, 연기연금 36%, 국민연금 손익분기점 84세, 국민연금 수급개시연령 65세, 국민연금 감액 기준 519만원, 2027 국민연금 보험료율 10%, 돈체크24">
+  <meta name="author" content="돈체크24">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f1e3d">
+  <link rel="canonical" href="https://doncheck24.kr/guides/national-pension-early-defer.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="돈체크24">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="국민연금 조기노령연금 vs 연기연금 — 수령률·손익분기점 총정리 (2027) | 돈체크24">
+  <meta property="og:description" content="국민연금 조기노령연금은 1년 앞당길 때마다 6%(월 0.5%) 감액되어 최대 5년 30% 감액, 연기연금은 1년 늦출 때마다 7.2%(월 0.6%) 가산되어 최대 5년 36% 증액입니다. 출생연도별 수급개시연령, 수급 요건, 2026년 6월 17일 개정된 노령연금 감액 기준(A값+200만 원), 단순 누적 손익분기점(5년 조기 76세 8개월·5년 연기 83세 11개월)과 기초연금·건강보험 영향을 정리했습니다.">
+  <meta property="og:url" content="https://doncheck24.kr/guides/national-pension-early-defer.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="국민연금 조기노령연금 vs 연기연금 — 수령률·손익분기점 총정리 (2027) | 돈체크24">
+  <meta name="twitter:description" content="국민연금 조기노령연금은 1년 앞당길 때마다 6%(월 0.5%) 감액되어 최대 5년 30% 감액, 연기연금은 1년 늦출 때마다 7.2%(월 0.6%) 가산되어 최대 5년 36% 증액입니다. 출생연도별 수급개시연령, 수급 요건, 2026년 6월 17일 개정된 노령연금 감액 기준(A값+200만 원), 단순 누적 손익분기점(5년 조기 76세 8개월·5년 연기 83세 11개월)과 기초연금·건강보험 영향을 정리했습니다.">
+  <meta property="article:published_time" content="2026-12-24T09:00:00+09:00">
+  <meta property="article:modified_time" content="2026-12-24T09:00:00+09:00">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f1e3d'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%237dd3fc' font-family='Arial, sans-serif'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f2f5fb; --card: #ffffff; --ink: #101a33; --ink-2: #34405c; --muted: #64708a;
+      --line: #e2e8f3; --line-2: #cfd8e8; --navy: #0f1e3d; --primary: #1d4ed8; --primary-soft: #e8efff;
+      --teal: #0f766e; --teal-soft: #e3f5f2; --green: #047857; --green-soft: #e7f6ef;
+      --red: #b91c1c; --red-soft: #fdecec; --amber: #92400e; --amber-soft: #fef3c7;
+      --radius: 18px; --shadow: 0 1px 2px rgba(15, 30, 61, .04), 0 8px 24px rgba(15, 30, 61, .06);
+      --font: -apple-system, BlinkMacSystemFont, "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.68; font-size: 16px; word-break: keep-all; overflow-wrap: anywhere; }
+    a { color: var(--primary); }
+    .wrap { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    strong, .num { font-variant-numeric: tabular-nums; }
+
+    .site-header { background: var(--navy); color: #fff; padding: 14px 0; }
+    .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; max-width: 1120px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.01em; font-size: 1.05rem; color: #fff; text-decoration: none; }
+    .brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 9px; background: #1d4ed8; color: #fff; font-size: 1.05rem; font-weight: 800; }
+    .site-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .site-nav a { color: #dbe7ff; text-decoration: none; font-size: .82rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.1); }
+    .site-nav a[aria-current="page"] { background: #1d4ed8; color: #fff; }
+
+    .hero { padding: 26px 0 6px; }
+    .breadcrumb { font-size: .78rem; color: var(--muted); margin-bottom: 12px; }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--primary); }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(1.6rem, 4.4vw, 2.25rem); line-height: 1.28; letter-spacing: -.03em; }
+    .hero .lead { margin: 0 0 14px; color: var(--ink-2); font-size: 1.02rem; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: .76rem; font-weight: 600; background: var(--primary-soft); color: var(--primary); white-space: nowrap; }
+    .pill.teal { background: var(--teal-soft); color: var(--teal); }
+    .pill.amber { background: var(--amber-soft); color: var(--amber); }
+
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px; }
+    article.guide-card { margin: 16px 0; }
+    article.guide-card h2 { font-size: clamp(1.25rem, 3.2vw, 1.5rem); letter-spacing: -.025em; margin: 30px 0 10px; line-height: 1.32; padding-top: 6px; }
+    article.guide-card h2:first-child { margin-top: 0; }
+    article.guide-card h3 { font-size: 1.06rem; letter-spacing: -.015em; margin: 22px 0 8px; }
+    article.guide-card p { color: var(--ink-2); margin: 0 0 12px; font-size: .97rem; }
+    article.guide-card ul, article.guide-card ol { margin: 0 0 12px; padding-left: 21px; color: var(--ink-2); font-size: .95rem; }
+    article.guide-card li { margin-bottom: 7px; }
+    article.guide-card li::marker { color: var(--primary); font-weight: 700; }
+    .tldr { border: 1px solid #bfd2f7; background: #f3f7ff; border-radius: 14px; padding: 16px 18px; margin: 0 0 16px; }
+    .tldr strong.title { display: block; font-size: .95rem; margin-bottom: 6px; color: var(--primary); }
+    .tldr ul { margin: 0; padding-left: 19px; font-size: .92rem; }
+    .tldr li { margin-bottom: 5px; }
+    .callout { border-radius: 12px; padding: 12px 14px; background: var(--primary-soft); color: #1e3a8a; font-size: .9rem; margin: 12px 0 14px; }
+    .callout.amber { background: var(--amber-soft); color: var(--amber); }
+    .callout.green { background: var(--green-soft); color: var(--green); }
+    .callout.red { background: var(--red-soft); color: var(--red); }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 460px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #f5f8fd; color: var(--ink-2); font-weight: 700; font-size: .82rem; white-space: nowrap; }
+    td.right, th.right { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .checklist { list-style: none; padding-left: 0 !important; }
+    .checklist li { position: relative; padding-left: 28px; margin-bottom: 9px; }
+    .checklist li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 6px; background: var(--teal-soft); color: var(--teal); display: flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 800; }
+    details.faq { border: 1px solid var(--line); border-radius: 12px; padding: 0; margin-bottom: 8px; background: #fff; }
+    details.faq summary { cursor: pointer; padding: 13px 16px; font-weight: 700; font-size: .94rem; list-style: none; display: flex; gap: 10px; align-items: flex-start; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::before { content: "Q"; flex: none; width: 22px; height: 22px; border-radius: 7px; background: var(--primary-soft); color: var(--primary); font-size: .78rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+    details.faq[open] summary { color: var(--primary); }
+    details.faq .faq-body { padding: 0 16px 14px 48px; font-size: .91rem; color: var(--ink-2); }
+    details.faq .faq-body p { margin: 0 0 8px; font-size: .91rem; }
+    .sources { font-size: .82rem; color: var(--muted); }
+    .sources li { margin-bottom: 5px; }
+    .src-tag { display: inline-block; font-size: .7rem; font-weight: 700; color: var(--teal); background: var(--teal-soft); border-radius: 5px; padding: 0 6px; margin-right: 6px; }
+    .related-title { font-size: 1.05rem; font-weight: 800; letter-spacing: -.015em; margin: 0 0 10px; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .link-card { display: block; border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; text-decoration: none; background: #fbfcff; }
+    .link-card strong { display: block; color: var(--ink); font-size: .93rem; }
+    .link-card span { display: block; font-size: .79rem; color: var(--muted); margin-top: 2px; }
+    .link-card:hover { border-color: var(--primary); }
+    .guide-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .guide-list li { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: #fff; }
+    .guide-list .g-cat { font-size: .72rem; font-weight: 800; color: var(--teal); background: var(--teal-soft); padding: 2px 8px; border-radius: 999px; display: inline-block; margin-bottom: 6px; }
+    .guide-list h2 { margin: 0 0 4px; font-size: 1.12rem; letter-spacing: -.02em; line-height: 1.35; }
+    .guide-list h2 a { text-decoration: none; color: var(--ink); }
+    .guide-list h2 a:hover { color: var(--primary); }
+    .guide-list p { margin: 0 0 6px; font-size: .88rem; color: var(--ink-2); }
+    .guide-list .g-meta { font-size: .76rem; color: var(--muted); }
+    .disclaimer { font-size: .82rem; color: var(--muted); margin-top: 14px; line-height: 1.65; }
+    .toc { border: 1px dashed var(--line-2); border-radius: 12px; padding: 12px 16px; background: #fbfcff; margin: 0 0 16px; font-size: .88rem; }
+    .toc strong { display: block; margin-bottom: 4px; font-size: .84rem; color: var(--ink-2); }
+    .toc ol { margin: 0; padding-left: 20px; }
+
+    footer.site-footer { background: var(--navy); color: #b8c4dc; margin-top: 30px; padding: 24px 0 30px; font-size: .82rem; line-height: 1.7; }
+    footer.site-footer strong { color: #fff; }
+    footer.site-footer p { margin: 0 0 8px; }
+    footer.site-footer a { color: #9dc1ff; }
+    footer.site-footer .footer-brand { color: #fff; font-weight: 800; font-size: .95rem; margin-bottom: 8px; }
+    .skip-link { position: absolute; left: -9999px; top: 0; background: #fff; padding: 8px 12px; z-index: 100; }
+    .skip-link:focus { left: 10px; top: 10px; }
+    @media (max-width: 560px) { .wrap { padding: 0 14px; } .card { padding: 18px 16px; } article.guide-card { padding: 18px 16px; } }
+    @media print { .site-header, footer.site-footer { position: static; } body { background: #fff; } .card { box-shadow: none; } }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2464019380900586" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">₩</span><span>돈체크24</span></a>
+      <nav class="site-nav" aria-label="돈체크24 메뉴">
+        <a href="../">연말정산 계산기</a>
+        <a href="../salary-2027/">실수령액 비교기</a>
+        <a href="../welfare-2027/">지원금 진단기</a>
+        <a href="../loan-calculator/">대출 계산기</a>
+        <a href="index.html" aria-current="page">가이드</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "국민연금 조기노령연금 vs 연기연금 — 수령률·손익분기점 총정리 (2027)",
+  "description": "국민연금 조기노령연금은 1년 앞당길 때마다 6%(월 0.5%) 감액되어 최대 5년 30% 감액, 연기연금은 1년 늦출 때마다 7.2%(월 0.6%) 가산되어 최대 5년 36% 증액입니다. 출생연도별 수급개시연령, 수급 요건, 2026년 6월 17일 개정된 노령연금 감액 기준(A값+200만 원), 단순 누적 손익분기점(5년 조기 76세 8개월·5년 연기 83세 11개월)과 기초연금·건강보험 영향을 정리했습니다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24T09:00:00+09:00",
+  "dateModified": "2026-12-24T09:00:00+09:00",
+  "author": {
+    "@type": "Organization",
+    "name": "돈체크24",
+    "url": "https://doncheck24.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "돈체크24",
+    "url": "https://doncheck24.kr/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://doncheck24.kr/guides/national-pension-early-defer.html"
+  },
+  "url": "https://doncheck24.kr/guides/national-pension-early-defer.html",
+  "articleSection": "국민연금",
+  "keywords": "국민연금 조기노령연금, 국민연금 연기연금, 조기연금 감액 6%, 연기연금 가산 7.2%, 연기연금 36%, 국민연금 손익분기점 84세, 국민연금 수급개시연령 65세, 국민연금 감액 기준 519만원, 2027 국민연금 보험료율 10%, 돈체크24"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "조기노령연금은 몇 세부터 받을 수 있고 얼마나 깎이나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "출생연도별 조기노령연금 지급개시연령(1953~56년생 56세, 1957~60년생 57세, 1961~64년생 58세, 1965~68년생 59세, 1969년생 이후 60세) 이상이고 가입기간 10년 이상이며 소득이 있는 업무에 종사하지 않으면 신청할 수 있습니다. 1년 앞당길 때마다 6%(월 0.5%) 감액되어 최대 5년 먼저 받으면 30% 감액된 연금을 평생 받습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연기연금은 얼마나 늘어나나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "수급개시연령부터 최대 5년까지 연기할 수 있고, 1개월에 0.6%, 1년에 7.2%, 5년이면 36%가 가산됩니다. 정상 수령액이 월 100만 원이면 5년 연기 후 월 136만 원을 평생 받습니다. 연금액의 50~90%만 10% 단위로 일부 연기할 수도 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5년 연기하면 손익분기점은 몇 살인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "정상 월 100만 원·65세 수급 기준으로 5년 연기(70세 시작, 월 136만 원)하면 65~70세에 받지 못한 6,000만 원을 매달 36만 원씩 더 받아 만회하는 데 약 13년 11개월이 걸려, 약 83세 11개월(흔히 84세)부터 누적 수령액이 정상 수령을 앞지릅니다. 먼저 받은 돈의 시간가치를 연 2~3%로 반영하면 손익분기점은 87~90세로 늦어집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5년 조기 수령하면 손익분기점은 몇 살인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "정상 월 100만 원·65세 수급 기준으로 5년 조기(60세 시작, 월 70만 원)하면 65세까지 4,200만 원을 먼저 받고, 이후 매달 30만 원씩 차이가 줄어 약 76세 8개월에 정상 수령 누적액에 따라잡힙니다. 1년 조기(64세 시작)는 약 80세 8개월입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "일하면서 국민연금을 받으면 얼마부터 깎이나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 6월 17일 시행된 개정법에 따라 정상 노령연금 수급자는 월평균소득금액이 A값+200만 원(2026년 5,193,511원) 이상일 때만 수급개시연령부터 5년 동안 감액됩니다. 조기노령연금 수급자는 이와 달리 수급개시연령 전에 월평균소득금액이 A값(2026년 3,193,511원)을 넘는 일을 하면 그 기간 지급이 정지됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연기연금이 기초연금이나 건강보험료에 영향을 주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "영향을 줄 수 있습니다. 국민연금 수령액이 늘면 기초연금 소득인정액이 올라가 기초연금이 줄거나 탈락할 수 있고, 공적연금 소득이 연 2,000만 원을 넘으면 건강보험 피부양자 자격을 잃습니다(5년 전액 연기 기준 원 연금이 월 약 122만 5,490원을 넘으면 기준선 초과). 국민연금 연계감액 자체는 연기 가산을 반영하지 않지만, 자격 판정용 소득은 실제 수령액으로 봅니다."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "돈체크24",
+      "item": "https://doncheck24.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "가이드",
+      "item": "https://doncheck24.kr/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "국민연금 조기노령연금 vs 연기연금 — 수령률·손익분기점 총정리 (2027)",
+      "item": "https://doncheck24.kr/guides/national-pension-early-defer.html"
+    }
+  ]
+}
+  </script>
+
+    <div class="wrap">
+      <section class="hero">
+        <nav class="breadcrumb" aria-label="브레드크럼"><a href="../">돈체크24</a> › <a href="index.html">가이드</a> › <span>국민연금</span></nav>
+        <h1>국민연금 조기노령연금 vs 연기연금 — 수령률·손익분기점 총정리 (2027)</h1>
+        <p class="lead">국민연금은 수령 시점을 최대 5년 앞당기거나(조기노령연금) 최대 5년 늦출 수 있습니다(연기연금). 2026-12-24 확인 기준 감액·가산률은 연 6%·7.2%이고, 2026년 6월 17일부터는 일하면서 받는 노령연금의 감액 기준이 A값+200만 원(2026년 5,193,511원)으로 완화됐습니다. 수령률과 손익분기점, 2027년 달라지는 내용을 정리했습니다.</p>
+        <div class="hero-meta">
+          <span class="pill">국민연금</span>
+          <span class="pill teal">확인일 2026-12-24</span>
+          <span class="pill amber">약 9분</span>
+        </div>
+      </section>
+
+      <!-- AdSense Slot -->
+
+      <article class="card guide-card">
+        <div class="tldr">
+          <strong class="title">3줄 핵심 요약</strong>
+          <ul>
+            <li><strong>조기노령연금</strong>: 가입기간 10년 이상, 소득이 있는 업무에 종사하지 않음(월평균소득금액이 A값 이하)이면 수급개시연령보다 최대 5년 먼저 받습니다. 1년 앞당길 때마다 <strong>6%(월 0.5%) 감액</strong>, 5년이면 <strong>30% 감액</strong>된 연금을 평생 받습니다.</li>
+            <li><strong>연기연금</strong>: 수급개시연령부터 최대 5년까지 연기(전액 또는 50~90% 일부)하고, 1년 늦출 때마다 <strong>7.2%(월 0.6%) 가산</strong>, 5년이면 <strong>36% 증액</strong>된 연금을 평생 받습니다.</li>
+            <li><strong>손익분기점(단순 누적)</strong>: 정상 월 100만 원·65세 기준으로 5년 조기(60세, 월 70만 원)는 <strong>76세 8개월</strong>에, 5년 연기(70세, 월 136만 원)는 <strong>83세 11개월</strong>에 정상 수령 누적액을 앞지릅니다. 물가연동·세금·건강보험료·기초연금 영향을 함께 따져야 합니다.</li>
+          </ul>
+        </div>
+
+        <div class="toc">
+          <strong>이 글의 순서</strong>
+          <ol>
+            <li><a href="#age">출생연도별 수급개시연령과 조기·연기 가능 범위</a></li>
+            <li><a href="#early">조기노령연금 — 요건·감액률·지급정지</a></li>
+            <li><a href="#defer">연기연금 — 가산률과 일부 연기</a></li>
+            <li><a href="#breakeven">손익분기점 — 몇 살까지 살면 유리한가</a></li>
+            <li><a href="#deduct">2026.6.17. 개정 — 소득 있으면 깎이는 기준 519만 원</a></li>
+            <li><a href="#side">기초연금·건강보험료·연금소득세 영향</a></li>
+            <li><a href="#2027">2027년 국민연금 달라지는 것</a></li>
+            <li><a href="#check">수령 시기 선택 체크리스트</a></li>
+            <li><a href="#sources">자료 출처 및 확인일</a></li>
+          </ol>
+        </div>
+
+        <h2 id="age">1. 출생연도별 수급개시연령과 조기·연기 가능 범위</h2>
+        <p>국민연금 노령연금은 가입기간이 10년 이상이면 출생연도별 <strong>지급개시연령</strong>부터 받습니다. 조기노령연금은 이보다 최대 5년 먼저, 연기연금은 최대 5년 늦게 받는 제도입니다.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>출생연도</th><th class="right">노령연금 수급개시연령</th><th class="right">조기노령연금 가능 연령</th><th class="right">최대 연기 가능 연령</th></tr></thead>
+            <tbody>
+              <tr><td>1953~1956년생</td><td class="right">61세</td><td class="right">56세~</td><td class="right">66세</td></tr>
+              <tr><td>1957~1960년생</td><td class="right">62세</td><td class="right">57세~</td><td class="right">67세</td></tr>
+              <tr><td>1961~1964년생</td><td class="right">63세</td><td class="right">58세~</td><td class="right">68세</td></tr>
+              <tr><td>1965~1968년생</td><td class="right">64세</td><td class="right">59세~</td><td class="right">69세</td></tr>
+              <tr><td><strong>1969년생 이후</strong></td><td class="right"><strong>65세</strong></td><td class="right"><strong>60세~</strong></td><td class="right"><strong>70세</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>예를 들어 1969년생 이후(수급개시연령 65세)라면 60세부터 조기노령연금을 신청할 수 있고, 65세가 되면 정상 수령, 65~70세에는 연기연금을 신청할 수 있습니다. 이 글의 손익분기점 계산도 <strong>1969년생 이후(정상 65세)</strong> 기준이며, 다른 출생연도는 나이만 표에 맞춰 옮기면 감액·증액률과 기간은 같습니다.</p>
+
+        <h2 id="early">2. 조기노령연금 — 요건·감액률·지급정지</h2>
+        <p>조기노령연금은 소득이 없는 것을 전제로 일반 노령연금보다 일찍 지급하는 급여입니다(국민연금법 제61조 제2항). 다음 요건을 모두 갖춰야 본인이 신청할 수 있습니다.</p>
+        <ul>
+          <li><strong>가입기간 10년 이상</strong></li>
+          <li><strong>출생연도별 조기노령연금 지급개시연령 이상</strong>(1969년생 이후 60세)이고, 노령연금 지급개시연령 전까지 청구</li>
+          <li><strong>소득이 있는 업무에 종사하지 않음</strong>: 사업소득금액(필요경비 차감 후)과 근로소득금액(근로소득공제 후)을 합한 금액을 종사 개월 수로 나눈 월평균소득금액이 <strong>A값 이하</strong>여야 합니다. 2026년 A값은 <strong>3,193,511원</strong>입니다.</li>
+        </ul>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>청구 당시 나이 (정상 65세 기준)</th><th class="right">감액률</th><th class="right">지급률</th><th class="right">정상 월 100만 원 기준</th></tr></thead>
+            <tbody>
+              <tr><td>60세 (5년 조기)</td><td class="right">−30%</td><td class="right">70%</td><td class="right">70만 원</td></tr>
+              <tr><td>61세 (4년 조기)</td><td class="right">−24%</td><td class="right">76%</td><td class="right">76만 원</td></tr>
+              <tr><td>62세 (3년 조기)</td><td class="right">−18%</td><td class="right">82%</td><td class="right">82만 원</td></tr>
+              <tr><td>63세 (2년 조기)</td><td class="right">−12%</td><td class="right">88%</td><td class="right">88만 원</td></tr>
+              <tr><td>64세 (1년 조기)</td><td class="right">−6%</td><td class="right">94%</td><td class="right">94만 원</td></tr>
+              <tr><td>65세 (정상)</td><td class="right">±0%</td><td class="right">100%</td><td class="right">100만 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout amber">조기노령연금액 = (노령연금액 − 부양가족연금액) × 연령별 지급률 + 부양가족연금액. 감액은 <strong>기본연금액에만</strong> 적용되고 부양가족연금은 그대로 붙습니다. 한 번 감액된 지급률은 평생 유지됩니다.</div>
+        <h3>조기 수령 중 소득이 생기면 — 지급정지</h3>
+        <ul>
+          <li><strong>소득 있는 업무 종사</strong>: 조기노령연금을 받다가 노령연금 수급개시연령(1969년생 이후 65세) 전에<br>월평균소득금액이 A값을 넘는 일을 하면 그 기간의 조기노령연금 지급이 <strong>정지</strong>됩니다(국민연금법 제66조).</li>
+          <li><strong>본인 신청 정지</strong>: 소득이 없어도 지급정지를 신청하면 국민연금 가입대상이 되어 보험료를 낼 수 있고, 재지급 때 늘어난 가입기간을 합산해 연금액을 다시 계산합니다.</li>
+          <li><strong>재지급 시 감액</strong>: 지급정지 후 다시 받을 때는 정지 전후 가입기간을 합산한 노령연금액에 재수급 당시 연령별 비율에서 이미 받은 기간 1개월마다 0.5%p를 뺀 비율을 곱합니다. 다만 정지 전 조기노령연금액보다 적어지면 정지 전 금액을 지급합니다.</li>
+          <li><strong>감액 기준과 다름</strong>: 정상 노령연금의 소득 감액 기준은 2026년 6월 17일부터 A값+200만 원으로 완화됐지만, 조기노령연금의 "소득이 있는 업무" 기준은 여전히 <strong>A값(2026년 3,193,511원)</strong>입니다. 두 기준을 혼동하지 마세요.</li>
+        </ul>
+
+        <h2 id="defer">3. 연기연금 — 가산률과 일부 연기</h2>
+        <p>연기연금은 노령연금 수급권자가 출생연도별 수급개시연령부터 최대 5년까지 연금 지급을 늦추는 제도입니다(국민연금법 제62조). 연기 기간에는 연금을 받지 않고, 연기가 끝나면 늘어난 금액을 평생 받습니다.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>수령 시작 나이 (정상 65세 기준)</th><th class="right">가산률</th><th class="right">지급률</th><th class="right">정상 월 100만 원 기준</th><th class="right">정상 월 150만 원 기준</th></tr></thead>
+            <tbody>
+              <tr><td>65세 (정상)</td><td class="right">±0%</td><td class="right">100%</td><td class="right">100만 원</td><td class="right">150만 원</td></tr>
+              <tr><td>66세 (1년 연기)</td><td class="right">+7.2%</td><td class="right">107.2%</td><td class="right">약 107만 원</td><td class="right">약 161만 원</td></tr>
+              <tr><td>67세 (2년 연기)</td><td class="right">+14.4%</td><td class="right">114.4%</td><td class="right">약 114만 원</td><td class="right">약 172만 원</td></tr>
+              <tr><td>68세 (3년 연기)</td><td class="right">+21.6%</td><td class="right">121.6%</td><td class="right">약 122만 원</td><td class="right">약 182만 원</td></tr>
+              <tr><td>69세 (4년 연기)</td><td class="right">+28.8%</td><td class="right">128.8%</td><td class="right">약 129만 원</td><td class="right">약 193만 원</td></tr>
+              <tr><td><strong>70세 (5년 연기)</strong></td><td class="right"><strong>+36%</strong></td><td class="right">136%</td><td class="right"><strong>136만 원</strong></td><td class="right"><strong>204만 원</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>일부 연기</strong>: 2015년 7월 이후 연기 신청자부터는 연금액의 <strong>50~90%를 10% 단위</strong>로 골라 일부만 연기할 수 있습니다(국민연금법 제62조 제3항). 예를 들어 50%만 2년 연기하면 연기한 50%에만 14.4%가 붙습니다.</li>
+          <li><strong>연기 중 소득 제한 없음</strong>: 일을 하면서 연기해도 연기 자체가 제한되지는 않습니다. 오히려 수급개시연령 뒤 5년 안에 소득이 많아 노령연금이 감액될 상황이라면, 연기로 나중에 받는 금액을 늘리는 선택이 유리할 수 있습니다.</li>
+          <li><strong>유족연금 미반영</strong>: 연기로 늘어난 노령연금액은 유족연금액 산정에 반영되지 않습니다. 배우자가 늘어난 금액까지 받을 것을 전제로 연기를 결정하면 안 됩니다.</li>
+          <li><strong>연기 취소·중단</strong>: 연기를 하다가 다시 받고 싶으면 공단에 신청해 연기를 끝낼 수 있습니다. 이미 연기한 기간만큼의 가산만 적용됩니다.</li>
+        </ul>
+
+        <h2 id="breakeven">4. 손익분기점 — 몇 살까지 살면 유리한가</h2>
+        <p>손익분기점은 조기 또는 연기를 선택했을 때 <strong>정상 수령과 누적 수령액이 같아지는 나이</strong>입니다. 가입 이력과 기준 연금액이 같은 사람이 받는 시기만 바꾼다고 가정하면, 손익분기점은 연금액 크기와 관계없이 감액·가산률로만 정해집니다. 아래는 <strong>세전·월 연금액 고정의 단순 누적</strong> 기준입니다.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>선택</th><th class="right">수령 시작</th><th class="right">월 연금액(100만 원 기준)</th><th class="right">손익분기점 (정상 수령 대비)</th></tr></thead>
+            <tbody>
+              <tr><td>5년 조기 (−30%)</td><td class="right">60세</td><td class="right">70만 원</td><td class="right"><strong>약 76세 8개월</strong></td></tr>
+              <tr><td>4년 조기 (−24%)</td><td class="right">61세</td><td class="right">76만 원</td><td class="right">약 77세 8개월</td></tr>
+              <tr><td>3년 조기 (−18%)</td><td class="right">62세</td><td class="right">82만 원</td><td class="right">약 78세 8개월</td></tr>
+              <tr><td>2년 조기 (−12%)</td><td class="right">63세</td><td class="right">88만 원</td><td class="right">약 79세 8개월</td></tr>
+              <tr><td>1년 조기 (−6%)</td><td class="right">64세</td><td class="right">94만 원</td><td class="right">약 80세 8개월</td></tr>
+              <tr><td>1년 연기 (+7.2%)</td><td class="right">66세</td><td class="right">약 107만 원</td><td class="right">약 79세 11개월</td></tr>
+              <tr><td>2년 연기 (+14.4%)</td><td class="right">67세</td><td class="right">약 114만 원</td><td class="right">약 80세 11개월</td></tr>
+              <tr><td>3년 연기 (+21.6%)</td><td class="right">68세</td><td class="right">약 122만 원</td><td class="right">약 81세 11개월</td></tr>
+              <tr><td>4년 연기 (+28.8%)</td><td class="right">69세</td><td class="right">약 129만 원</td><td class="right">약 82세 11개월</td></tr>
+              <tr><td><strong>5년 연기 (+36%)</strong></td><td class="right">70세</td><td class="right"><strong>136만 원</strong></td><td class="right"><strong>약 83세 11개월</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="disclaimer" style="margin-top:-6px;">월말 지급·월 단위 누적 기준으로 계산한 값입니다. 지급 시점(월초·월말)과 반올림 기준에 따라 자료마다 76.6세·83.8세처럼 0.1세가량 다르게 표시되기도 합니다. 세금·건강보험료·부양가족연금·물가연동은 반영하지 않았습니다.</p>
+        <div class="callout">예시 — 정상 수령 월 100만 원(65세) vs 5년 조기(60세, 월 70만 원): 65세까지 먼저 받는 돈은 70만 원 × 60개월 = <strong>4,200만 원</strong>, 65세 이후 매월 차이 30만 원씩 좁혀져 140개월(11년 8개월) 뒤인 <strong>76세 8개월</strong>에 역전됩니다.<br>정상 수령 vs 5년 연기(70세, 월 136만 원): 65~70세 못 받는 돈은 6,000만 원, 이후 매월 36만 원씩 더 받아 약 167개월(13년 11개월) 뒤인 <strong>83세 11개월</strong>에 역전됩니다.</div>
+        <h3>먼저 받은 돈의 가치(할인율)를 반영하면</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>실질 할인율</th><th class="right">5년 조기(60세) vs 정상(65세)</th><th class="right">정상(65세) vs 5년 연기(70세)</th></tr></thead>
+            <tbody>
+              <tr><td>0% (단순 누적)</td><td class="right">약 76세 8개월</td><td class="right">약 83세 11개월</td></tr>
+              <tr><td>2%</td><td class="right">약 79세</td><td class="right">약 87세 2개월</td></tr>
+              <tr><td>3%</td><td class="right">약 80세 8개월</td><td class="right">약 89세 10개월</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>먼저 받은 연금으로 생활비를 충당해 다른 자산을 덜 꺼내 쓴다면, 그만큼의 자산이 불어나는 효과를 봐야 합니다. 실질 할인율을 2~3%로 잡으면 조기·연기의 손익분기점이 2~6년 늦어집니다. 85세까지 받는다고 가정한 단순 누적액은 월 100만 원 기준으로 5년 조기 2억 1,000만 원, 정상 2억 4,000만 원, 3년 연기 2억 4,806만 원, 5년 연기 2억 4,480만 원입니다.</p>
+
+        <h2 id="deduct">5. 2026.6.17. 개정 — 소득 있으면 깎이는 기준 519만 원</h2>
+        <p>정상 노령연금을 받으면서 일을 하면 지급개시연령부터 5년 동안 소득에 따라 연금이 감액됩니다(국민연금법 제63조의2). <strong>2026년 6월 17일 시행된 개정법</strong>으로 감액 기준이 <strong>A값 → A값+200만 원</strong>으로 올라갔고, 2025년 소득분부터 적용됩니다.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>A값 초과소득월액</th><th>2026.6.17. 이전</th><th>2026.6.17. 이후 (현행)</th></tr></thead>
+            <tbody>
+              <tr><td>200만 원 미만</td><td>감액 (1·2구간)</td><td><strong>감액 없음</strong> (1·2구간 폐지)</td></tr>
+              <tr><td>200만 원 이상 ~ 300만 원 미만</td><td>15만 원 + 초과분의 15%</td><td>15만 원 + (A값+200만 원 초과분)의 15%</td></tr>
+              <tr><td>300만 원 이상 ~ 400만 원 미만</td><td>30만 원 + 초과분의 20%</td><td>30만 원 + (A값+300만 원 초과분)의 20%</td></tr>
+              <tr><td>400만 원 이상</td><td>50만 원 + 초과분의 25%</td><td>50만 원 + (A값+400만 원 초과분)의 25%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>2026년 기준선 = 5,193,511원</strong> (A값 3,193,511원 + 200만 원). 월평균소득금액이 이보다 적으면 노령연금이 깎이지 않습니다.</li>
+          <li><strong>감액 한도·기간</strong>: 감액액은 노령연금액의 1/2을 넘지 않고, 감액 대상 기간(수급개시연령부터 5년)에는 부양가족연금액이 지급되지 않습니다.</li>
+          <li><strong>2025년 소득분 환급</strong>: 2025년 소득이 2025년 기준선(508만 9,062원) 미만이면 감액하지 않으며, 이미 감액한 금액은 별도 신청 없이 국민연금공단이 국세청 확정 자료에 따라 환급합니다.</li>
+          <li><strong>2027년 기준선</strong>: A값이 오르면 감액 기준선(A값+200만 원)도 함께 오릅니다. 2027년 A값은 2027년 1월 중순 고시 예정입니다.</li>
+        </ul>
+
+        <h2 id="side">6. 기초연금·건강보험료·연금소득세 영향</h2>
+        <p>국민연금 수령액이 늘거나 줄면 다른 제도에도 연쇄 영향이 생깁니다. 국민연금공단도 "연기 신청으로 노령연금액이 증가할 경우 연금소득세, 건강보험료 및 기초연금액에 영향을 줄 수 있다"고 안내합니다.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>항목</th><th>조기·연기가 미치는 영향</th></tr></thead>
+            <tbody>
+              <tr><td><strong>기초연금</strong></td><td>2026년 기준연금액 월 최대 34만 9,700원, 단독가구 선정기준액 월 247만 원. 국민연금 연계감액(A급여 기준)은 조기 감액·연기 가산을 반영하지 않지만, 실제 국민연금 수령액이 늘면 소득인정액이 올라가 기초연금이 줄거나 탈락할 수 있습니다.</td></tr>
+              <tr><td><strong>건강보험 피부양자</strong></td><td>공적연금 소득이 연 2,000만 원(월 166만 6,666원)을 넘으면 피부양자 자격을 잃고 지역가입자로 전환됩니다. 부부 중 한 명만 넘어도 배우자까지 빠질 수 있습니다. 5년 전액 연기를 하면 원 연금이 월 122만 5,490원을 넘을 때 기준선을 넘습니다.</td></tr>
+              <tr><td><strong>지역가입자 건강보험료</strong></td><td>탈락 시 공적연금 소득이 절반 반영되어 보험료가 매겨집니다. 공단 집계 기준 탈락자 평균 보험료는 월 9만 9,190원 수준이며, 한시 감면이 2025년 8월 끝나 지금은 전액 부과됩니다.</td></tr>
+              <tr><td><strong>연금소득세</strong></td><td>연금 수령액이 늘면 과세 대상 연금소득과 연금소득세 부담도 달라질 수 있습니다. 연기 중에는 연금을 받지 않아 해당 기간 소득세 부담은 줄어듭니다.</td></tr>
+              <tr><td><strong>유족연금</strong></td><td>연기로 늘어난 노령연금액은 유족연금액 산정에 반영되지 않습니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout amber">기초연금 수급자이거나 배우자의 직장건강보험 피부양자라면 연기 전에 기초연금포털·국민건강보험공단에서 <strong>내 소득인정액과 피부양자 기준</strong>을 먼저 확인하세요. 연기로 늘어난 금액이 기초연금 감액이나 건강보험료로 상쇄될 수 있습니다.</div>
+
+        <h2 id="2027">7. 2027년 국민연금 달라지는 것</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>항목</th><th>2026년</th><th>2027년</th><th>상태</th></tr></thead>
+            <tbody>
+              <tr><td>보험료율</td><td>총 9.5% (근로자 4.75%)</td><td><strong>총 10.0% (근로자 5.0%)</strong></td><td>확정 (2027년 1월분부터)</td></tr>
+              <tr><td>소득대체율</td><td>43%</td><td>43%</td><td>확정</td></tr>
+              <tr><td>A값 (전체 가입자 3년 평균소득월액)</td><td>3,193,511원</td><td>2027년 1월 중순 고시 예정</td><td>미고시</td></tr>
+              <tr><td>노령연금 감액 기준</td><td>5,193,511원 (A값+200만 원)</td><td>A값이 오르면 함께 상향</td><td>A값 고시 후 확정</td></tr>
+              <tr><td>기존 수급자 연금액 인상률</td><td>2.1% (2025년 물가)</td><td>2026년 연간 소비자물가 상승률</td><td>미확정 (1~11월 누계 2.7%)</td></tr>
+              <tr><td>기준소득월액 하한·상한</td><td>41만~659만 원 (2026.7.~2027.6.)</td><td>2027년 7월 재고시 예정</td><td>미고시</td></tr>
+              <tr><td>조기 감액·연기 가산률</td><td>연 6% 감액 / 연 7.2% 가산</td><td>동일</td><td>현행 유지</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>2027년 1월 1일부터는 군 복무·둘째 출산 크레딧 확대와 청년 생애 첫 연금보험료 지원도 시행됩니다. 2027년 1월 연금액 인상률은 2026년 12월 물가까지 반영한 연간 수치가 나온 뒤 국민연금심의위원회 의결과 보건복지부 고시로 최종 확정됩니다.</p>
+
+        <h2 id="check">8. 수령 시기 선택 체크리스트</h2>
+        <ul class="checklist">
+          <li><strong>조기 수령</strong>이 유리한 경우: 당장 소득이 끊겨 생활비가 급하고, 건강상 오래 일하기 어렵거나 기대 수명이 짧다고 판단될 때. 다만 한 번 감액하면 평생 유지됩니다.</li>
+          <li><strong>정상 수령</strong>이 무난한 경우: 65세 무렵까지 다른 소득·저축으로 생활이 가능하고, 큰 지출 계획이 없을 때.</li>
+          <li><strong>연기 수령</strong>이 유리한 경우: 수급개시연령 뒤에도 일해 소득이 있고, 연금이 급하지 않으며, 장수 가능성이 높을 때. 연 7.2% 확정 가산은 시중 금리와 비교해도 매력적입니다.</li>
+          <li><strong>기초연금 수급자·피부양자</strong>라면 연기 후 국민연금 증가분이 기초연금 감액·건강보험료로 상쇄되는지 먼저 계산했나요?</li>
+          <li><strong>유족연금</strong>을 기대한다면 연기 가산이 유족연금에 반영되지 않는다는 점을 확인했나요?</li>
+          <li><strong>일부 연기(50~90%)</strong>로 필요한 생활비는 받으면서 나머지만 늘리는 방법도 검토했나요?</li>
+          <li>국민연금공단(1355)에서 <strong>본인 예상 연금액·A급여·연기 기간별 예상액</strong>을 조회했나요?</li>
+        </ul>
+
+        <h2 id="sources">9. 자료 출처 및 확인일</h2>
+        <p class="disclaimer" style="margin-top:0;">확인일 2026-12-24. 아래 공식 자료·법령·공공기관 안내를 대조해 작성했습니다.</p>
+        <ul class="sources">
+          <li><span class="src-tag">국민연금법</span>국민연금법 제61조(노령연금·조기노령연금)·제62조(지급의 연기에 따른 가산)·제63조의2(소득활동에 따른 노령연금액)·제66조(조기노령연금의 지급 정지 등), 시행령 제45조(소득이 있는 업무) — 국가법령정보센터</li>
+          <li><span class="src-tag">공단</span>국민연금공단 「노령연금의 종류·수급요건」·「조기노령연금·연기연금」 안내 — 출생연도별 지급개시연령(1969년생 이후 65세), 조기노령연금 감액률(연 6%·월 0.5%), 연기연금 가산률(연 7.2%·월 0.6%, 일부 연기 50~90%), 2026년 A값 3,193,511원, 2026년 부양가족연금액(배우자 연 306,630원·자녀·부모 연 204,360원)</li>
+          <li><span class="src-tag">복지부</span>보건복지부 보도자료 「월소득 519만 원 안 되면 노령연금 전액 받는다…감액 소득기준 상향」(2026.6.16.) — 2026.6.17. 개정 국민연금법 시행, 감액 기준 A값+200만 원(2026년 5,193,511원), 1·2구간 폐지, 2025년 소득분 소급 적용</li>
+          <li><span class="src-tag">보도</span>국민연금공단·매일경제 「국민연금 5년 늦추면 36% 더 받는다…손익분기점 84세」(2026.10.1.) · 해랑자산 「국민연금 조기·정상·연기수령 손익분기점 계산」(2026.10.19.) — 월 100만 원 기준 단순 누적 손익분기점(5년 조기 76.7세·5년 연기 83.9세), 할인율별 손익분기점, 85세 누적액</li>
+          <li><span class="src-tag">공단</span>국민연금공단 「100문 100답」(2026.7.) — 연기연금 신청 대상·가산율·유족연금 미반영, 기초연금 기준연금액 2026년 월 349,700원·선정기준액 단독 247만 원</li>
+          <li><span class="src-tag">보도</span>매일신문 「연기연금 36% 늘리면 건보 피부양자 탈락…분기점 월 122만원」(2026.10.11.) — 공적연금 소득 연 2,000만 원 피부양자 기준, 5년 연기 시 월 122만 5,490원 분기점, 탈락자 평균 보험료 월 9만 9,190원</li>
+          <li><span class="src-tag">법령</span>2025년 12월 국민연금법 개정(법률 제21203호) — 노령연금 감액 기준 A값+200만 원 상향, 2025.1.1. 이후 발생 소득부터 적용, 2026.6.17. 시행</li>
+          <li><span class="src-tag">고시</span>보건복지부 「2027년 국민연금 재평가율 및 연금액 조정」 고시 — 2027년 A값·연금액 인상률은 2027년 1월 중순 고시 예정(2026-12-24 기준 미고시)</li>
+        </ul>
+        <p class="disclaimer">조기·연기 수령의 유불리는 가입 이력, 예상 수명, 다른 소득, 건강 상태, 기초연금·건강보험료에 따라 달라집니다. 이 글은 일반적인 참고 정보이며, 실제 선택 전 국민연금공단(1355)에서 본인의 예상 연금액과 수급 요건을 확인하세요.</p>
+
+        <h2 id="faq">자주 묻는 질문</h2>
+<details class="faq" open><summary>조기노령연금은 몇 세부터 받을 수 있고 얼마나 깎이나요?</summary><div class="faq-body"><p>출생연도별 조기노령연금 지급개시연령(1953~56년생 56세, 1957~60년생 57세, 1961~64년생 58세, 1965~68년생 59세, 1969년생 이후 60세) 이상이고 가입기간 10년 이상이며 소득이 있는 업무에 종사하지 않으면 신청할 수 있습니다. 1년 앞당길 때마다 6%(월 0.5%) 감액되어 최대 5년 먼저 받으면 30% 감액된 연금을 평생 받습니다.</p></div></details>
+<details class="faq"><summary>연기연금은 얼마나 늘어나나요?</summary><div class="faq-body"><p>수급개시연령부터 최대 5년까지 연기할 수 있고, 1개월에 0.6%, 1년에 7.2%, 5년이면 36%가 가산됩니다. 정상 수령액이 월 100만 원이면 5년 연기 후 월 136만 원을 평생 받습니다. 연금액의 50~90%만 10% 단위로 일부 연기할 수도 있습니다.</p></div></details>
+<details class="faq"><summary>5년 연기하면 손익분기점은 몇 살인가요?</summary><div class="faq-body"><p>정상 월 100만 원·65세 수급 기준으로 5년 연기(70세 시작, 월 136만 원)하면 65~70세에 받지 못한 6,000만 원을 매달 36만 원씩 더 받아 만회하는 데 약 13년 11개월이 걸려, 약 83세 11개월(흔히 84세)부터 누적 수령액이 정상 수령을 앞지릅니다. 먼저 받은 돈의 시간가치를 연 2~3%로 반영하면 손익분기점은 87~90세로 늦어집니다.</p></div></details>
+<details class="faq"><summary>5년 조기 수령하면 손익분기점은 몇 살인가요?</summary><div class="faq-body"><p>정상 월 100만 원·65세 수급 기준으로 5년 조기(60세 시작, 월 70만 원)하면 65세까지 4,200만 원을 먼저 받고, 이후 매달 30만 원씩 차이가 줄어 약 76세 8개월에 정상 수령 누적액에 따라잡힙니다. 1년 조기(64세 시작)는 약 80세 8개월입니다.</p></div></details>
+<details class="faq"><summary>일하면서 국민연금을 받으면 얼마부터 깎이나요?</summary><div class="faq-body"><p>2026년 6월 17일 시행된 개정법에 따라 정상 노령연금 수급자는 월평균소득금액이 A값+200만 원(2026년 5,193,511원) 이상일 때만 수급개시연령부터 5년 동안 감액됩니다. 조기노령연금 수급자는 이와 달리 수급개시연령 전에 월평균소득금액이 A값(2026년 3,193,511원)을 넘는 일을 하면 그 기간 지급이 정지됩니다.</p></div></details>
+<details class="faq"><summary>연기연금이 기초연금이나 건강보험료에 영향을 주나요?</summary><div class="faq-body"><p>영향을 줄 수 있습니다. 국민연금 수령액이 늘면 기초연금 소득인정액이 올라가 기초연금이 줄거나 탈락할 수 있고, 공적연금 소득이 연 2,000만 원을 넘으면 건강보험 피부양자 자격을 잃습니다(5년 전액 연기 기준 원 연금이 월 약 122만 5,490원을 넘으면 기준선 초과). 국민연금 연계감액 자체는 연기 가산을 반영하지 않지만, 자격 판정용 소득은 실제 수령액으로 봅니다.</p></div></details>
+      </article>
+
+      <!-- AdSense Slot -->
+
+      <section class="card" aria-label="관련 도구">
+        <p class="related-title">직접 계산해 보세요</p>
+        <div class="link-grid"><a class="link-card" href="../"><strong>2027 연말정산 계산기</strong><span>환급금·월세 세액공제·연금·카드 공제 시뮬레이터</span></a><a class="link-card" href="../salary-2027/"><strong>2027 실수령액 비교기</strong><span>연봉별 세후 월 실수령액 비교</span></a><a class="link-card" href="../welfare-2027/"><strong>2027 정부지원금 1분 진단기</strong><span>기준중위소득 %와 생계·의료·주거·교육급여 판정</span></a><a class="link-card" href="../loan-calculator/"><strong>대출 이자·월 상환액 계산기</strong><span>원리금균등·원금균등·만기일시 상환 비교</span></a></div>
+        <p class="related-title" style="margin-top:18px;">이어서 읽으면 좋은 가이드</p>
+        <div class="link-grid"><a class="link-card" href="pension-irp-guide.html"><strong>연금저축·IRP 900만 원 세액공제 한도와 막판 절세 체크리스트</strong><span>절세 · 약 8분</span></a><a class="link-card" href="health-insurance-dependent-2027.html"><strong>건강보험 피부양자 자격 조건(소득·재산 기준) 및 탈락 대처법 (2027)</strong><span>건강보험 · 약 9분</span></a><a class="link-card" href="severance-pay-calculation.html"><strong>퇴직금 계산법·퇴직소득세·지급기한 및 지연이자 총정리</strong><span>퇴직금 · 약 9분</span></a></div>
+        <p class="disclaimer">※ 이 가이드는 2026-12-24 기준으로 공개된 법령·고시·공식 안내를 정리한 참고용 정보입니다. 세법·제도와 신청 일정은 변경될 수 있으므로, 신청·신고 전 국세청 홈택스, 국세상담센터(126), 금융위원회, 국토교통부, 국민연금공단(1355), HUG(1566-9009) 등 공식 기관의 최신 안내를 확인하세요.</p>
+      </section>
+
+      <!-- AdSense Slot -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-brand">돈체크24</p>
+      <p>돈체크24는 세금·급여·지원금을 쉽게 계산해 보는 무료 정보 도구입니다. 입력값은 서버로 전송되지 않고 브라우저에서만 계산됩니다.</p>
+      <p>문의: <a href="mailto:winkja365@gmail.com">winkja365@gmail.com</a> · 확인일 2026-12-24</p>
+      <p>함께 보기: <a href="../">연말정산 계산기</a> · <a href="../salary-2027/">실수령액 비교기</a> · <a href="../welfare-2027/">지원금 진단기</a> · <a href="../loan-calculator/">대출 계산기</a> · <a href="index.html">가이드 전체</a></p>
+      <p>※ 본 콘텐츠는 공개된 법령·공식 안내를 정리한 참고용 정보이며, 법적·세무적 확정 판단이 아닙니다. 신청·신고 전 공식 기관의 최신 안내를 확인하세요.</p>
+    </div>
+  </footer>
+</body>
+</html>
