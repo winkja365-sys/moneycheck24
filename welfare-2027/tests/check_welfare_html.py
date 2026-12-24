@@ -154,8 +154,10 @@ check("FAQ <details> 6개 렌더링", html.count('<details class="faq"') == 6, s
 check("WebApplication JSON-LD", any('"WebApplication"' in j for j in an.jsonld))
 ad_slots = [c for c in an.comments if "AdSense Slot" in c]
 check("AdSense Slot 주석 3개 이상", len(ad_slots) >= 3, str(len(ad_slots)))
-check("AdSense 실제 광고/가짜 광고 없음",
-      "adsbygoogle" not in re.sub(r'<!--[\s\S]*?-->', '', html) and "googlesyndication" not in html)
+_ADSENSE = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2464019380900586" crossorigin="anonymous"></script>'
+check("AdSense 공식 스크립트 <head>에 1회 삽입", html.count(_ADSENSE) == 1 and _ADSENSE in html.split('</head>')[0])
+_ads_rem = re.sub(r'<!--[\s\S]*?-->', '', html).replace(_ADSENSE, '')
+check("AdSense 광고 단위/가짜 광고 없음", "adsbygoogle" not in _ads_rem and "googlesyndication" not in _ads_rem)
 check("개인정보 문구", "입력값은 서버로 전송되지 않고 브라우저에서만 계산됩니다." in html)
 check("브랜드명 돈체크24 표시", "돈체크24" in html)
 check("공식 신청 링크(복지로·정부24·홈택스)", all(u in html for u in
@@ -165,8 +167,8 @@ check("내부 링크(../, ../salary-2027/, ../guides/)", all(u in html for u in
 check("welfare.js 참조", '<script src="welfare.js"></script>' in html)
 check("연락처 이메일", "winkja365@gmail.com" in html)
 # 외부 CDN/폰트 의존 없음 (공식 신청 링크 제외)
-ext_assets = re.findall(r'(?:src|rel="stylesheet")="(https?://[^"]+)"', html)
-check("외부 스크립트·스타일시트 의존 없음", not ext_assets, str(ext_assets))
+ext_assets = re.findall(r'(?:src|rel="stylesheet")="(https?://[^"]+)"', html.replace(_ADSENSE, ''))
+check("외부 스크립트·스타일시트 의존 없음(AdSense 공식 제외)", not ext_assets, str(ext_assets))
 
 print("\n### 3. 인라인 JS 문법 + 가짜 DOM 실행")
 try:

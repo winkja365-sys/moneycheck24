@@ -21,6 +21,8 @@ INDEX = os.path.join(ROOT, "index.html")
 with open(INDEX, "r", encoding="utf-8") as f:
     html = f.read()
 
+ADSENSE_SNIPPET = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2464019380900586" crossorigin="anonymous"></script>'
+
 PASS = 0
 FAIL = 0
 
@@ -147,14 +149,36 @@ check("FAQ 문항 5~6개", faq is not None and 5 <= len(faq.get("mainEntity", []
 check("WebApplication JSON-LD", any('"WebApplication"' in j for j in an.jsonld))
 ad_slots = [c for c in an.comments if "AdSense Slot" in c]
 check("AdSense Slot 주석 3개 이상", len(ad_slots) >= 3, str(len(ad_slots)))
-check("AdSense 실제 광고/가짜 광고 없음", "adsbygoogle" not in re.sub(r'<!--[\s\S]*?-->', '', html) and "googlesyndication" not in html)
+check("AdSense 공식 스크립트 <head>에 1회 삽입", html.count(ADSENSE_SNIPPET) == 1 and ADSENSE_SNIPPET in html.split('</head>')[0])
+_ads_rem = re.sub(r'<!--[\s\S]*?-->', '', html).replace(ADSENSE_SNIPPET, '')
+check("AdSense 광고 단위/가짜 광고 없음", "adsbygoogle" not in _ads_rem and "googlesyndication" not in _ads_rem)
 check("footer 고지 문구", "본 계산기는 2026년 귀속 기준 참고용 모의계산 도구이며, 최종 세액은 국세청 홈택스 기준으로 확정됩니다." in html)
 check("개인정보 문구", "입력값은 서버로 전송되지 않고 브라우저에서만 계산됩니다." in html)
 check("FAQ 6개 <details> 렌더링", html.count('<details class="faq"') == 6, str(html.count('<details class="faq"')))
 check("브랜드명 돈체크24 표시", "돈체크24" in html)
 check("canonical이 운영 URL을 가리킴", 'rel="canonical" href="https://doncheck24.kr/"' in html)
-check("외부 CDN/폰트 의존 없음", not re.search(r'(src|href)="https?://(?!doncheck24\.kr)', html))
+check("외부 CDN/폰트 의존 없음(AdSense 공식 스크립트 제외)", not re.search(r'(src|href)="https?://(?!doncheck24\.kr)', html.replace(ADSENSE_SNIPPET, '')))
+check("검색엔진 소유확인 메타 유지(google 2·naver 1)", html.count('name="google-site-verification"') == 2 and html.count('name="naver-site-verification"') == 1)
 check("calculator.js 참조", '<script src="calculator.js"></script>' in html)
+
+# 전체 배포 HTML 페이지: AdSense 스크립트가 <head> 안에 정확히 1회, 추가 광고 단위 없음
+_all_html = []
+for _r, _ds, _ns in os.walk(ROOT):
+    _ds[:] = [d for d in _ds if d != ".git"]
+    for _n in _ns:
+        if _n.endswith(".html"):
+            _all_html.append(os.path.join(_r, _n))
+_bad_head = []
+_bad_extra = []
+for _p in sorted(_all_html):
+    _s = open(_p, "r", encoding="utf-8").read()
+    if _s.count(ADSENSE_SNIPPET) != 1 or ADSENSE_SNIPPET not in _s.split("</head>")[0]:
+        _bad_head.append(os.path.relpath(_p, ROOT))
+    _rem = re.sub(r'<!--[\s\S]*?-->', '', _s).replace(ADSENSE_SNIPPET, '')
+    if "adsbygoogle" in _rem or "googlesyndication" in _rem:
+        _bad_extra.append(os.path.relpath(_p, ROOT))
+check("전체 HTML %d개: AdSense 스크립트 <head>에 정확히 1회" % len(_all_html), len(_all_html) >= 17 and not _bad_head, str(_bad_head))
+check("전체 HTML: 추가 광고 단위/가짜 광고 없음", not _bad_extra, str(_bad_extra))
 
 # 배포용 페이지 전체의 플레이스홀더 잔존 여부
 _placeholders = []

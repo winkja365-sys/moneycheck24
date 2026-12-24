@@ -611,8 +611,10 @@ check("meta description 120자 이상", 'name="description"' in html and len(re.
 check("canonical이 병합 경로를 가리킴", 'rel="canonical" href="https://doncheck24.kr/salary-2027/"' in html)
 check("OG·트위터 메타", all(k in html for k in ['property="og:title"', 'property="og:description"', 'property="og:url"', 'name="twitter:card"']))
 check("홈 링크 ../ (돈체크24 홈)", html.count('href="../"') >= 2 and "돈체크24 홈" in html)
+_ADSENSE = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2464019380900586" crossorigin="anonymous"></script>'
 check("script src salary.js", '<script src="salary.js"></script>' in html)
-check("외부 CDN·폰트 의존 없음", not re.search(r'(src|href)="https?://(?!doncheck24\.kr)', html))
+check("AdSense 공식 스크립트 <head>에 1회 삽입", html.count(_ADSENSE) == 1 and _ADSENSE in html.split('</head>')[0])
+check("외부 CDN·폰트 의존 없음(AdSense 공식 스크립트 제외)", not re.search(r'(src|href)="https?://(?!doncheck24\.kr)', html.replace(_ADSENSE, '')))
 
 faq = None
 webapp = None
@@ -643,7 +645,8 @@ check("WebApplication 이름·무료 표시", webapp is not None and "2027 월�
 ad_slots = [c for c in an.comments if "AdSense Slot" in c]
 check("AdSense Slot 주석 4개", len(ad_slots) == 4, str(len(ad_slots)))
 stripped = re.sub(r"<!--[\s\S]*?-->", "", html)
-check("실제 광고 코드 없음(주석 자리만)", "adsbygoogle" not in stripped and "googlesyndication" not in html)
+_ads_rem = stripped.replace(_ADSENSE, '')
+check("실제 광고 코드 없음(주석 자리만)", "adsbygoogle" not in _ads_rem and "googlesyndication" not in _ads_rem)
 check("FAQ <details> 6개", html.count('<details class="faq"') == 6, str(html.count('<details class="faq"')))
 check("프라이버시 문구", "입력값은 서버로 전송되지 않고 브라우저에서만 계산됩니다." in html)
 check("면책 고지", "참고용 모의계산 도구이며" in html and "실제 금액은 급여명세서와 국세청·4대사회보험 기준으로 확정됩니다." in html)
