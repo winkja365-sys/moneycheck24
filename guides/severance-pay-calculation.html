@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>퇴직금 계산법·퇴직소득세·지급기한 및 지연이자 총정리 | 돈체크24</title>
+  <meta name="description" content="퇴직금 = 1일 평균임금 × 30일 × 재직일수 ÷ 365. 계속근로 1년 이상·주 15시간 이상 요건, 퇴직 후 14일 이내 지급과 지연이자 연 20%, 퇴직소득세 5단계 계산과 근속연수공제·환산급여공제, IRP 이체(300만 원 이하 예외)와 60일 이내 과세이연까지 2026-12-24 기준으로 정리했습니다.">
+  <meta name="keywords" content="퇴직금 계산법, 퇴직금 계산 공식, 평균임금, 퇴직소득세 계산, 퇴직금 지급기한 14일, 지연이자 연 20%, IRP 과세이연, 퇴직금 300만원, 근속연수공제, 환산급여공제">
+  <meta name="author" content="돈체크24">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f1e3d">
+  <link rel="canonical" href="https://doncheck24.kr/guides/severance-pay-calculation.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="돈체크24">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="퇴직금 계산법·퇴직소득세·지급기한 및 지연이자 총정리 | 돈체크24">
+  <meta property="og:description" content="퇴직금 = 1일 평균임금 × 30일 × 재직일수 ÷ 365. 계속근로 1년 이상·주 15시간 이상 요건, 퇴직 후 14일 이내 지급과 지연이자 연 20%, 퇴직소득세 5단계 계산과 근속연수공제·환산급여공제, IRP 이체(300만 원 이하 예외)와 60일 이내 과세이연까지 2026-12-24 기준으로 정리했습니다.">
+  <meta property="og:url" content="https://doncheck24.kr/guides/severance-pay-calculation.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="퇴직금 계산법·퇴직소득세·지급기한 및 지연이자 총정리 | 돈체크24">
+  <meta name="twitter:description" content="퇴직금 = 1일 평균임금 × 30일 × 재직일수 ÷ 365. 계속근로 1년 이상·주 15시간 이상 요건, 퇴직 후 14일 이내 지급과 지연이자 연 20%, 퇴직소득세 5단계 계산과 근속연수공제·환산급여공제, IRP 이체(300만 원 이하 예외)와 60일 이내 과세이연까지 2026-12-24 기준으로 정리했습니다.">
+  <meta property="article:published_time" content="2026-12-24T09:00:00+09:00">
+  <meta property="article:modified_time" content="2026-12-24T09:00:00+09:00">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f1e3d'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%237dd3fc' font-family='Arial, sans-serif'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f2f5fb; --card: #ffffff; --ink: #101a33; --ink-2: #34405c; --muted: #64708a;
+      --line: #e2e8f3; --line-2: #cfd8e8; --navy: #0f1e3d; --primary: #1d4ed8; --primary-soft: #e8efff;
+      --teal: #0f766e; --teal-soft: #e3f5f2; --green: #047857; --green-soft: #e7f6ef;
+      --red: #b91c1c; --red-soft: #fdecec; --amber: #92400e; --amber-soft: #fef3c7;
+      --radius: 18px; --shadow: 0 1px 2px rgba(15, 30, 61, .04), 0 8px 24px rgba(15, 30, 61, .06);
+      --font: -apple-system, BlinkMacSystemFont, "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.68; font-size: 16px; word-break: keep-all; overflow-wrap: anywhere; }
+    a { color: var(--primary); }
+    .wrap { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    strong, .num { font-variant-numeric: tabular-nums; }
+
+    .site-header { background: var(--navy); color: #fff; padding: 14px 0; }
+    .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; max-width: 1120px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.01em; font-size: 1.05rem; color: #fff; text-decoration: none; }
+    .brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 9px; background: #1d4ed8; color: #fff; font-size: 1.05rem; font-weight: 800; }
+    .site-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .site-nav a { color: #dbe7ff; text-decoration: none; font-size: .82rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.1); }
+    .site-nav a[aria-current="page"] { background: #1d4ed8; color: #fff; }
+
+    .hero { padding: 26px 0 6px; }
+    .breadcrumb { font-size: .78rem; color: var(--muted); margin-bottom: 12px; }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--primary); }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(1.6rem, 4.4vw, 2.25rem); line-height: 1.28; letter-spacing: -.03em; }
+    .hero .lead { margin: 0 0 14px; color: var(--ink-2); font-size: 1.02rem; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: .76rem; font-weight: 600; background: var(--primary-soft); color: var(--primary); white-space: nowrap; }
+    .pill.teal { background: var(--teal-soft); color: var(--teal); }
+    .pill.amber { background: var(--amber-soft); color: var(--amber); }
+
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px; }
+    article.guide-card { margin: 16px 0; }
+    article.guide-card h2 { font-size: clamp(1.25rem, 3.2vw, 1.5rem); letter-spacing: -.025em; margin: 30px 0 10px; line-height: 1.32; padding-top: 6px; }
+    article.guide-card h2:first-child { margin-top: 0; }
+    article.guide-card h3 { font-size: 1.06rem; letter-spacing: -.015em; margin: 22px 0 8px; }
+    article.guide-card p { color: var(--ink-2); margin: 0 0 12px; font-size: .97rem; }
+    article.guide-card ul, article.guide-card ol { margin: 0 0 12px; padding-left: 21px; color: var(--ink-2); font-size: .95rem; }
+    article.guide-card li { margin-bottom: 7px; }
+    article.guide-card li::marker { color: var(--primary); font-weight: 700; }
+    .tldr { border: 1px solid #bfd2f7; background: #f3f7ff; border-radius: 14px; padding: 16px 18px; margin: 0 0 16px; }
+    .tldr strong.title { display: block; font-size: .95rem; margin-bottom: 6px; color: var(--primary); }
+    .tldr ul { margin: 0; padding-left: 19px; font-size: .92rem; }
+    .tldr li { margin-bottom: 5px; }
+    .callout { border-radius: 12px; padding: 12px 14px; background: var(--primary-soft); color: #1e3a8a; font-size: .9rem; margin: 12px 0 14px; }
+    .callout.amber { background: var(--amber-soft); color: var(--amber); }
+    .callout.green { background: var(--green-soft); color: var(--green); }
+    .callout.red { background: var(--red-soft); color: var(--red); }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 460px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #f5f8fd; color: var(--ink-2); font-weight: 700; font-size: .82rem; white-space: nowrap; }
+    td.right, th.right { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .checklist { list-style: none; padding-left: 0 !important; }
+    .checklist li { position: relative; padding-left: 28px; margin-bottom: 9px; }
+    .checklist li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 6px; background: var(--teal-soft); color: var(--teal); display: flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 800; }
+    details.faq { border: 1px solid var(--line); border-radius: 12px; padding: 0; margin-bottom: 8px; background: #fff; }
+    details.faq summary { cursor: pointer; padding: 13px 16px; font-weight: 700; font-size: .94rem; list-style: none; display: flex; gap: 10px; align-items: flex-start; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::before { content: "Q"; flex: none; width: 22px; height: 22px; border-radius: 7px; background: var(--primary-soft); color: var(--primary); font-size: .78rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+    details.faq[open] summary { color: var(--primary); }
+    details.faq .faq-body { padding: 0 16px 14px 48px; font-size: .91rem; color: var(--ink-2); }
+    details.faq .faq-body p { margin: 0 0 8px; font-size: .91rem; }
+    .sources { font-size: .82rem; color: var(--muted); }
+    .sources li { margin-bottom: 5px; }
+    .src-tag { display: inline-block; font-size: .7rem; font-weight: 700; color: var(--teal); background: var(--teal-soft); border-radius: 5px; padding: 0 6px; margin-right: 6px; }
+    .related-title { font-size: 1.05rem; font-weight: 800; letter-spacing: -.015em; margin: 0 0 10px; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .link-card { display: block; border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; text-decoration: none; background: #fbfcff; }
+    .link-card strong { display: block; color: var(--ink); font-size: .93rem; }
+    .link-card span { display: block; font-size: .79rem; color: var(--muted); margin-top: 2px; }
+    .link-card:hover { border-color: var(--primary); }
+    .guide-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .guide-list li { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: #fff; }
+    .guide-list .g-cat { font-size: .72rem; font-weight: 800; color: var(--teal); background: var(--teal-soft); padding: 2px 8px; border-radius: 999px; display: inline-block; margin-bottom: 6px; }
+    .guide-list h2 { margin: 0 0 4px; font-size: 1.12rem; letter-spacing: -.02em; line-height: 1.35; }
+    .guide-list h2 a { text-decoration: none; color: var(--ink); }
+    .guide-list h2 a:hover { color: var(--primary); }
+    .guide-list p { margin: 0 0 6px; font-size: .88rem; color: var(--ink-2); }
+    .guide-list .g-meta { font-size: .76rem; color: var(--muted); }
+    .disclaimer { font-size: .82rem; color: var(--muted); margin-top: 14px; line-height: 1.65; }
+    .toc { border: 1px dashed var(--line-2); border-radius: 12px; padding: 12px 16px; background: #fbfcff; margin: 0 0 16px; font-size: .88rem; }
+    .toc strong { display: block; margin-bottom: 4px; font-size: .84rem; color: var(--ink-2); }
+    .toc ol { margin: 0; padding-left: 20px; }
+
+    footer.site-footer { background: var(--navy); color: #b8c4dc; margin-top: 30px; padding: 24px 0 30px; font-size: .82rem; line-height: 1.7; }
+    footer.site-footer strong { color: #fff; }
+    footer.site-footer p { margin: 0 0 8px; }
+    footer.site-footer a { color: #9dc1ff; }
+    footer.site-footer .footer-brand { color: #fff; font-weight: 800; font-size: .95rem; margin-bottom: 8px; }
+    .skip-link { position: absolute; left: -9999px; top: 0; background: #fff; padding: 8px 12px; z-index: 100; }
+    .skip-link:focus { left: 10px; top: 10px; }
+    @media (max-width: 560px) { .wrap { padding: 0 14px; } .card { padding: 18px 16px; } article.guide-card { padding: 18px 16px; } }
+    @media print { .site-header, footer.site-footer { position: static; } body { background: #fff; } .card { box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">₩</span><span>돈체크24</span></a>
+      <nav class="site-nav" aria-label="돈체크24 메뉴">
+        <a href="../">연말정산 계산기</a>
+        <a href="../salary-2027/">실수령액 비교기</a>
+        <a href="../welfare-2027/">지원금 진단기</a>
+        <a href="index.html" aria-current="page">가이드</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "퇴직금 계산법·퇴직소득세·지급기한 및 지연이자 총정리",
+  "description": "퇴직금 = 1일 평균임금 × 30일 × 재직일수 ÷ 365. 계속근로 1년 이상·주 15시간 이상 요건, 퇴직 후 14일 이내 지급과 지연이자 연 20%, 퇴직소득세 5단계 계산과 근속연수공제·환산급여공제, IRP 이체(300만 원 이하 예외)와 60일 이내 과세이연까지 2026-12-24 기준으로 정리했습니다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24T09:00:00+09:00",
+  "dateModified": "2026-12-24T09:00:00+09:00",
+  "author": {
+    "@type": "Organization",
+    "name": "돈체크24",
+    "url": "https://doncheck24.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "돈체크24",
+    "url": "https://doncheck24.kr/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://doncheck24.kr/guides/severance-pay-calculation.html"
+  },
+  "url": "https://doncheck24.kr/guides/severance-pay-calculation.html",
+  "articleSection": "퇴직금",
+  "keywords": "퇴직금 계산법, 퇴직금 계산 공식, 평균임금, 퇴직소득세 계산, 퇴직금 지급기한 14일, 지연이자 연 20%, IRP 과세이연, 퇴직금 300만원, 근속연수공제, 환산급여공제"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "퇴직금은 언제까지 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "퇴직한 날의 다음 날부터 14일 이내에 지급하는 것이 원칙입니다(근로자퇴직급여 보장법 제9조). 특별한 사정이 있으면 당사자 합의로 기일을 연장할 수 있지만, 늦어지면 그 다음 날부터 지급일까지 연 20%의 지연이자가 붙습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1년 미만 근무했거나 주 15시간 미만으로 일했으면 퇴직금을 못 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 계속근로기간 1년 이상이고 4주간을 평균해 1주간 소정근로시간이 15시간 이상이어야 법정 퇴직금 대상입니다. 1년 미만이거나 초단시간 근로자는 법정 퇴직금이 없지만, 근로계약·회사 규정에서 별도로 정했는지 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "퇴직금이 늦게 지급되면 이자는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "14일이 지난 다음 날부터 실제 지급일까지 지연일수에 대해 연 20%의 지연이자를 받습니다. 예를 들어 1,000만 원을 30일 늦게 받으면 약 164,384원입니다. 진정은 사업장 관할 고용노동지청에 제기할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "퇴직금이 300만 원 이하면 IRP 없이 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 고용노동부 고시 제2026-65호에 따라 퇴직급여액이 300만 원 이하이면 IRP로 이전하지 않고 지급할 수 있습니다(2026-09-01 시행). 55세 이후 퇴직, 사망, 외국인 국외 출국 등도 예외입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "퇴직소득세는 5월 종합소득세 신고 때 또 내나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 퇴직소득은 종합소득과 분리해 과세하고 퇴직금 지급 시 원천징수로 정산합니다. IRP로 이체해 과세이연한 경우에는 연금 외 수령 시점에 과세됩니다."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "돈체크24",
+      "item": "https://doncheck24.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "가이드",
+      "item": "https://doncheck24.kr/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "퇴직금 계산법·퇴직소득세·지급기한 및 지연이자 총정리",
+      "item": "https://doncheck24.kr/guides/severance-pay-calculation.html"
+    }
+  ]
+}
+  </script>
+
+    <div class="wrap">
+      <section class="hero">
+        <nav class="breadcrumb" aria-label="브레드크럼"><a href="../">돈체크24</a> › <a href="index.html">가이드</a> › <span>퇴직금</span></nav>
+        <h1>퇴직금 계산법·퇴직소득세·지급기한 및 지연이자 총정리</h1>
+        <p class="lead">퇴직금은 1일 평균임금 × 30일 × 재직일수 ÷ 365로 계산합니다. 계속근로 1년 이상·주 15시간 이상 요건, 퇴직 후 14일 이내 지급과 지연이자 연 20%, 퇴직소득세 5단계 계산과 근속연수공제·환산급여공제, IRP 이체(300만 원 이하 예외)와 60일 이내 과세이연까지 확인일 2026-12-24 기준으로 정리했습니다.</p>
+        <div class="hero-meta">
+          <span class="pill">퇴직금</span>
+          <span class="pill teal">확인일 2026-12-24</span>
+          <span class="pill amber">약 9분</span>
+        </div>
+      </section>
+
+      <!-- AdSense Slot -->
+
+      <article class="card guide-card">
+        <div class="tldr">
+          <strong class="title">3줄 핵심 요약</strong>
+          <ul>
+            <li><strong>공식</strong>: 퇴직금 = <strong>1일 평균임금 × 30일 × (재직일수 ÷ 365)</strong>. 평균임금은 퇴직 전 3개월 임금총액 ÷ 그 기간 총일수이며, 통상임금보다 적으면 통상임금을 씁니다. 계속근로 1년 이상·4주 평균 주 15시간 이상이면 받을 수 있습니다.</li>
+            <li><strong>기한·지연이자</strong>: 퇴직일부터 <strong>14일 이내</strong> 지급이 원칙이고, 늦으면 그 다음 날부터 지급일까지 <strong>연 20%</strong> 지연이자가 붙습니다. 위반 시 3년 이하 징역 또는 3천만 원 이하 벌금입니다.</li>
+            <li><strong>세금·IRP</strong>: 퇴직소득세는 근속연수공제 → 환산급여 → 환산급여공제 → 기본세율 → ÷12×근속연수 순으로 계산하고 지방소득세 10%가 붙습니다. 퇴직금은 원칙적으로 IRP로 지급되며(<strong>300만 원 이하</strong> 등 예외), IRP로 이체하거나 지급일부터 <strong>60일 이내</strong> 연금계좌에 넣으면 과세이연됩니다.</li>
+          </ul>
+        </div>
+
+        <div class="toc">
+          <strong>이 글의 순서</strong>
+          <ol>
+            <li><a href="#who">퇴직금을 받을 수 있는 요건</a></li>
+            <li><a href="#calc">퇴직금 계산 공식 — 평균임금·재직일수</a></li>
+            <li><a href="#tax">퇴직소득세 계산 5단계와 세액표</a></li>
+            <li><a href="#late">지급기한 14일과 지연이자 연 20%</a></li>
+            <li><a href="#irp">IRP 이체와 과세이연 — 300만 원 이하 예외</a></li>
+            <li><a href="#check">퇴직 전 체크리스트</a></li>
+            <li><a href="#sources">자료 출처 및 확인일</a></li>
+          </ol>
+        </div>
+
+        <h2 id="who">1. 퇴직금을 받을 수 있는 요건</h2>
+        <p>사용자는 <strong>계속근로기간 1년 이상</strong>이고 <strong>4주간을 평균해 1주간 소정근로시간이 15시간 이상</strong>인 근로자가 퇴직하면 계속근로 1년에 대해 30일분 이상의 평균임금을 퇴직금으로 지급해야 합니다(근로자퇴직급여 보장법 제4조 제1항 단서, 제8조 제1항).</p>
+        <ul>
+          <li><strong>1년 미만</strong>이거나 <strong>주 15시간 미만</strong>(초단시간)이면 법정 퇴직금 대상이 아닙니다.</li>
+          <li><strong>5인 미만 사업장</strong>도 퇴직금 제도가 적용됩니다(2010-12-01부터, 2013-01-01 이후 기간은 100%).</li>
+          <li><strong>계속근로기간에 포함</strong>: 수습기간, 출산휴가, 육아휴직, 업무상 부상·질병으로 인한 휴업, 사용자가 승인한 개인휴직 등은 원칙적으로 계속근로기간에 포함합니다. 다만 평균임금을 계산할 때는 이런 기간과 그 기간에 지급된 임금을 3개월 산정기간에서 뺍니다(근로기준법 시행령 제2조).</li>
+          <li><strong>기간제·단시간 근로자</strong>, 외국인 근로자도 요건을 충족하면 같은 퇴직금을 받습니다.</li>
+        </ul>
+
+        <h2 id="calc">2. 퇴직금 계산 공식 — 평균임금·재직일수</h2>
+        <div class="callout green"><strong>퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)</strong><br>1일 평균임금 = 퇴직일 이전 3개월간 지급된 임금 총액 ÷ 그 기간의 총일수</div>
+        <ul>
+          <li><strong>임금 총액에 들어가는 것</strong>: 기본급, 각종 수당, 3개월분 상여금(연간 상여금 × 3/12), 3개월분 연차수당(연간 연차수당 × 3/12) 등. 퇴직금, 실비변상적 금품, 비과세 소득 등은 빠집니다.</li>
+          <li><strong>통상임금 비교</strong>: 평균임금이 통상임금보다 적으면 <strong>통상임금</strong>을 평균임금으로 봅니다(근로기준법 제2조 제2항).</li>
+          <li><strong>재직일수</strong>: 입사일부터 마지막으로 근무한 날까지입니다. 고용노동부 퇴직금 계산기에서는 퇴직일자를 마지막 근무일의 다음 날로 입력합니다.</li>
+          <li><strong>평균임금 산정 제외 기간</strong>: 육아휴직, 출산전후휴가, 업무상 부상·질병 요양, 회사 귀책 휴업, 사용자 승인 개인휴직 등은 그 기간과 임금을 3개월 산정기간에서 공제합니다. 휴직이 3개월을 넘어 산정기간이 없으면 휴직 첫날을 기준으로 이전 3개월을 봅니다.</li>
+        </ul>
+        <h3>계산 예시</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>항목</th><th>예시 ① (3년 근무)</th><th>예시 ② (5년 근무)</th></tr></thead>
+            <tbody>
+              <tr><td>재직기간</td><td>2023-01-01 ~ 2025-12-31 (1,095일)</td><td>5년 (1,825일)</td></tr>
+              <tr><td>퇴직 전 3개월 임금총액</td><td>9,000,000원 / 92일</td><td>평균임금 120,000원</td></tr>
+              <tr><td>1일 평균임금</td><td>97,826원 (원 미만 버림)</td><td>120,000원</td></tr>
+              <tr><td><strong>퇴직금</strong></td><td><strong>8,804,340원</strong> (97,826 × 30 × 1,095/365)</td><td><strong>18,000,000원</strong> (120,000 × 30 × 5)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="disclaimer" style="margin-top:-6px;">예시 ①은 10~12월이 92일인 경우입니다. 상여금·연차수당이 있으면 3/12를 더해 임금총액을 먼저 키운 뒤 계산합니다. 고용노동부 퇴직금 계산기(moel.go.kr/retirementpayCal.do)에서 같은 방식으로 확인할 수 있습니다.</p>
+
+        <h2 id="tax">3. 퇴직소득세 계산 5단계와 세액표</h2>
+        <p>퇴직소득은 근로소득과 달리 <strong>분리과세</strong> 대상입니다. 오랜 기간 모은 소득을 한 해에 받는다고 보고, 근속연수로 나눈 1년치 환산급여에 세율을 매긴 뒤 다시 근속연수만큼 곱해 돌려주는 방식입니다(소득세법 제48조, 제55조 제2항). <strong>5월 종합소득세 신고 때 다시 합산하지 않습니다.</strong></p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>단계</th><th>계산</th></tr></thead>
+            <tbody>
+              <tr><td>① 퇴직소득금액</td><td>퇴직급여액 − 비과세 퇴직소득</td></tr>
+              <tr><td>② 근속연수공제</td><td>아래 근속연수공제 표를 빼 냄(퇴직소득금액보다 크면 퇴직소득금액까지만)</td></tr>
+              <tr><td>③ 환산급여</td><td>(퇴직소득금액 − 근속연수공제) ÷ 근속연수 × 12</td></tr>
+              <tr><td>④ 환산산출세액</td><td>(환산급여 − 환산급여공제) × 기본세율(6~45%)</td></tr>
+              <tr><td>⑤ <strong>퇴직소득세</strong></td><td>환산산출세액 ÷ 12 × 근속연수, 여기에 지방소득세 10%를 더함</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>근속연수</strong>: 1년 미만 기간이 있으면 <strong>1년으로 올려</strong> 계산합니다(9년 2개월 → 10년). 퇴직금 중간정산을 받았다면 그다음 날부터 다시 셉니다.</li>
+        </ul>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>근속연수</th><th class="right">근속연수공제</th></tr></thead>
+            <tbody>
+              <tr><td>5년 이하</td><td class="right">100만 원 × 근속연수</td></tr>
+              <tr><td>5년 초과 ~ 10년 이하</td><td class="right">500만 원 + 200만 원 × (근속연수 − 5년)</td></tr>
+              <tr><td>10년 초과 ~ 20년 이하</td><td class="right">1,500만 원 + 250만 원 × (근속연수 − 10년)</td></tr>
+              <tr><td>20년 초과</td><td class="right">4,000만 원 + 300만 원 × (근속연수 − 20년)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>환산급여</th><th class="right">환산급여공제</th></tr></thead>
+            <tbody>
+              <tr><td>800만 원 이하</td><td class="right">환산급여 전액</td></tr>
+              <tr><td>800만 원 초과 ~ 7,000만 원 이하</td><td class="right">800만 원 + 800만 원 초과분의 60%</td></tr>
+              <tr><td>7,000만 원 초과 ~ 1억 원 이하</td><td class="right">4,520만 원 + 7,000만 원 초과분의 55%</td></tr>
+              <tr><td>1억 원 초과 ~ 3억 원 이하</td><td class="right">6,170만 원 + 1억 원 초과분의 45%</td></tr>
+              <tr><td>3억 원 초과</td><td class="right">1억 5,170만 원 + 3억 원 초과분의 35%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>세금이 0원이 되는 퇴직금과 세액 예시</h3>
+        <p>환산급여가 800만 원 이하면 환산급여공제로 과세표준이 0원이 됩니다. 퇴직금이 <strong>근속연수공제 + 800만 원 × 근속연수 ÷ 12</strong> 이하이면 퇴직소득세가 없습니다. 근속 1년은 약 1,666,666원, 5년 8,333,333원, 10년 21,666,666원, 20년 53,333,333원까지입니다.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>퇴직금 · 근속연수</th><th class="right">근속 5년</th><th class="right">근속 10년</th><th class="right">근속 20년</th><th class="right">근속 30년</th></tr></thead>
+            <tbody>
+              <tr><td>3,000만 원</td><td class="right">852,500원</td><td class="right">220,000원</td><td class="right">0원</td><td class="right">0원</td></tr>
+              <tr><td>5,000만 원</td><td class="right">2,358,125원</td><td class="right">748,000원</td><td class="right">0원</td><td class="right">0원</td></tr>
+              <tr><td>1억 원</td><td class="right">10,360,625원</td><td class="right">4,262,500원</td><td class="right">1,232,000원</td><td class="right">264,000원</td></tr>
+              <tr><td>2억 원</td><td class="right">35,708,750원</td><td class="right">19,662,500원</td><td class="right">7,727,500원</td><td class="right">3,795,000원</td></tr>
+              <tr><td>3억 원</td><td class="right">63,919,166원</td><td class="right">42,889,000원</td><td class="right">19,844,000원</td><td class="right">10,848,750원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="disclaimer" style="margin-top:-6px;">퇴직소득세 + 개인지방소득세(10%) 합계이며, 비과세 퇴직소득과 임원 퇴직금 한도 초과분은 없다고 가정한 참고값입니다. 원 미만 버림 등 회사·퇴직연금사업자 계산에 따라 1원 안팎 다를 수 있습니다.</p>
+        <div class="callout"><strong>계산 예 — 1억 원·근속 20년</strong>: 근속연수공제 4,000만 원 → 환산급여 (1억 − 4,000만) ÷ 20 × 12 = 3,600만 원 → 환산급여공제 800만 + (3,600만 − 800만) × 60% = 2,480만 원 → 과세표준 1,120만 원 → 환산산출세액 1,120만 × 6% = 672,000원 → 퇴직소득세 672,000 ÷ 12 × 20 = <strong>1,120,000원</strong> + 지방소득세 112,000원 = 1,232,000원.</div>
+        <p>기본세율은 종합소득과 같은 6~45% 8단계입니다(과세표준 1,400만 원 이하 6%, 1,400만~5,000만 원 15% 등). 현행 근속연수공제·환산급여공제 표는 2023년 1월 1일~2027년 12월 31일 퇴직분에 적용되는 것으로 안내되고 있습니다(확인일 기준).</p>
+
+        <h2 id="late">4. 지급기한 14일과 지연이자 연 20%</h2>
+        <ul>
+          <li><strong>지급기한</strong>: 사용자는 근로자가 퇴직한 경우 그 지급사유가 발생한 날부터 <strong>14일 이내</strong>에 퇴직금을 지급해야 합니다(근로자퇴직급여 보장법 제9조 제1항). 특별한 사정이 있으면 당사자 합의로 기일을 연장할 수 있습니다.</li>
+          <li><strong>지연이자</strong>: 14일 이내에 지급하지 않으면 그 다음 날부터 지급하는 날까지의 지연일수에 대해 <strong>연 20%</strong>의 지연이자를 지급해야 합니다(근로기준법 제37조 제1항, 같은 법 시행령 제17조; 근로자퇴직급여 보장법 제17조 제3항 등).</li>
+          <li><strong>합의로 연장해도</strong>: 지급기일 연장에 합의했더라도 근로기준법 시행령 제18조의 면제 사유(천재·사변, 회생절차 개시·파산선고 등)에 해당하지 않으면 지연이자가 발생합니다(고용노동부 행정해석).</li>
+          <li><strong>제재</strong>: 퇴직금을 지급하지 않으면 3년 이하의 징역 또는 3천만 원 이하의 벌금에 처해집니다(근로자퇴직급여 보장법 제44조).</li>
+        </ul>
+        <div class="callout amber"><strong>지연이자 계산 예</strong>: 퇴직금 1,000만 원을 30일 늦게 지급하면 10,000,000 × 20% × 30/365 = 약 <strong>164,384원</strong>의 지연이자가 붙습니다.</div>
+        <ul>
+          <li><strong>대응</strong>: 14일이 지나도 지급되지 않으면 사업장 관할 고용노동지청에 진정을 제기하거나 고용노동부 고객상담센터(1350)에 상담하세요. 근로계약서, 급여명세서, 통장 입금 내역, 출퇴근 기록 등을 준비하면 좋습니다.</li>
+          <li><strong>청구 방법</strong>: 지연이자는 근로기준법상 임금으로 보기 어려워 민사 소송 등 별도 청구가 필요할 수 있다는 것이 고용노동부 해석입니다.</li>
+        </ul>
+
+        <h2 id="irp">5. IRP 이체와 과세이연 — 300만 원 이하 예외</h2>
+        <ul>
+          <li><strong>IRP 지급 의무</strong>: 2022년 4월 14일부터 사용자는 퇴직금을 근로자가 지정한 <strong>개인형퇴직연금제도(IRP) 계정</strong>으로 지급해야 합니다(근로자퇴직급여 보장법 제9조 제2항). 회사는 세금을 떼지 않은 세전 금액으로 IRP에 넣습니다.</li>
+          <li><strong>예외</strong>: ① 55세 이후 퇴직, ② 퇴직급여액이 <strong>300만 원 이하</strong>(고용노동부 고시 제2026-65호, 2026-09-01 시행), ③ 사망, ④ 외국인 근로자 국외 출국, ⑤ 다른 법령에서 퇴직소득을 공제하도록 한 경우 등은 IRP를 거치지 않고 지급할 수 있습니다(같은 법 제9조 제2항 단서, 시행령 제3조의2).</li>
+          <li><strong>과세이연</strong>: 퇴직금을 IRP로 이체하면 퇴직소득세를 바로 원천징수하지 않고, 연금으로 수령할 때까지 과세를 미룹니다(소득세법 제146조 제2항). 퇴직금을 직접 받은 경우에도 <strong>지급받은 날부터 60일 이내</strong>에 연금계좌(IRP)에 입금하면 과세이연을 적용받을 수 있고, 이미 원천징수된 세금은 환급 신청이 가능합니다.</li>
+          <li><strong>IRP 중도 인출·해지</strong>: 연금 외 수령으로 보아 이연된 퇴직소득세가 과세되고, 운용수익에 대한 기타소득세 등 불이익이 생길 수 있으므로 여유자금으로만 중도 인출을 검토하세요.</li>
+          <li><strong>계좌 개설</strong>: IRP는 은행·증권사 등에서 퇴직 전에 미리 개설해 둘 수 있습니다. 회사가 안내하는 기한 안에 계좌번호를 제출해야 지급이 지연되지 않습니다.</li>
+        </ul>
+
+        <h2 id="check">6. 퇴직 전 체크리스트</h2>
+        <ul class="checklist">
+          <li>계속근로기간 1년 이상, 4주 평균 주 15시간 이상인가?</li>
+          <li>근로계약서·급여명세서·출퇴근 기록으로 입사일과 마지막 근무일을 확인했는가?</li>
+          <li>최근 3개월 임금총액에 상여금·연차수당(각 3/12), 각종 수당이 반영됐는가?</li>
+          <li>평균임금이 통상임금보다 적지 않은가?</li>
+          <li>퇴직 후 14일 이내 지급 약속과 지급일을 확인했는가? 늦으면 연 20% 지연이자</li>
+          <li>IRP 계좌를 개설해 회사에 계좌번호를 제출했는가? (300만 원 이하면 예외)</li>
+          <li>퇴직소득세 원천징수영수증·IRP 입금 내역을 받아 두었는가?</li>
+          <li>퇴직급여를 직접 받았다면 지급일부터 60일 이내 IRP 입금을 검토했는가?</li>
+        </ul>
+
+        <h2 id="sources">7. 자료 출처 및 확인일</h2>
+        <p class="disclaimer" style="margin-top:0;">확인일 2026-12-24. 아래 공식 자료·법령·공공기관 안내를 대조해 작성했습니다.</p>
+        <ul class="sources">
+          <li><span class="src-tag">법령</span>근로자퇴직급여 보장법 제4조·제8조·제9조·제17조·제44조 — 퇴직금 요건, 30일분 이상 평균임금, 14일 이내 지급, IRP 지급, 벌칙</li>
+          <li><span class="src-tag">법령</span>근로기준법 제2조·제37조, 같은 법 시행령 제2조·제17조·제18조 — 평균임금·통상임금, 지연이자 연 20%, 평균임금 산정 제외 기간·지연이자 면제 사유</li>
+          <li><span class="src-tag">고시</span>고용노동부 고시 제2026-65호 「개인형퇴직연금제도로의 이전 예외사유 해당금액 고시」(2026-09-01 시행) — 퇴직급여 300만 원 이하</li>
+          <li><span class="src-tag">법령</span>소득세법 제48조·제55조 제2항·제146조 제2항, 시행령 제105조 — 근속연수공제, 환산급여·환산급여공제, 퇴직소득세 계산, 과세이연(60일 이내 연금계좌 입금)</li>
+          <li><span class="src-tag">법령</span>지방세법 제103조의13 — 퇴직소득세의 10% 개인지방소득세 특별징수</li>
+          <li><span class="src-tag">안내</span>고용노동부 퇴직금 계산기(moel.go.kr/retirementpayCal.do), 고용노동부 고객상담센터(1350), 국세청 퇴직소득 안내</li>
+        </ul>
+        <p class="disclaimer">퇴직금과 퇴직소득세는 상여금·연차수당·휴직기간·중간정산 이력 등에 따라 달라집니다. 실제 금액은 고용노동부 퇴직금 계산기와 원천징수영수증, 회사 인사·급여 담당자, 국세청(126) 또는 세무 전문가의 확인을 기준으로 하세요.</p>
+
+        <h2 id="faq">자주 묻는 질문</h2>
+<details class="faq" open><summary>퇴직금은 언제까지 받을 수 있나요?</summary><div class="faq-body"><p>퇴직한 날의 다음 날부터 14일 이내에 지급하는 것이 원칙입니다(근로자퇴직급여 보장법 제9조). 특별한 사정이 있으면 당사자 합의로 기일을 연장할 수 있지만, 늦어지면 그 다음 날부터 지급일까지 연 20%의 지연이자가 붙습니다.</p></div></details>
+<details class="faq"><summary>1년 미만 근무했거나 주 15시간 미만으로 일했으면 퇴직금을 못 받나요?</summary><div class="faq-body"><p>네. 계속근로기간 1년 이상이고 4주간을 평균해 1주간 소정근로시간이 15시간 이상이어야 법정 퇴직금 대상입니다. 1년 미만이거나 초단시간 근로자는 법정 퇴직금이 없지만, 근로계약·회사 규정에서 별도로 정했는지 확인하세요.</p></div></details>
+<details class="faq"><summary>퇴직금이 늦게 지급되면 이자는 얼마인가요?</summary><div class="faq-body"><p>14일이 지난 다음 날부터 실제 지급일까지 지연일수에 대해 연 20%의 지연이자를 받습니다. 예를 들어 1,000만 원을 30일 늦게 받으면 약 164,384원입니다. 진정은 사업장 관할 고용노동지청에 제기할 수 있습니다.</p></div></details>
+<details class="faq"><summary>퇴직금이 300만 원 이하면 IRP 없이 받을 수 있나요?</summary><div class="faq-body"><p>네. 고용노동부 고시 제2026-65호에 따라 퇴직급여액이 300만 원 이하이면 IRP로 이전하지 않고 지급할 수 있습니다(2026-09-01 시행). 55세 이후 퇴직, 사망, 외국인 국외 출국 등도 예외입니다.</p></div></details>
+<details class="faq"><summary>퇴직소득세는 5월 종합소득세 신고 때 또 내나요?</summary><div class="faq-body"><p>아니요. 퇴직소득은 종합소득과 분리해 과세하고 퇴직금 지급 시 원천징수로 정산합니다. IRP로 이체해 과세이연한 경우에는 연금 외 수령 시점에 과세됩니다.</p></div></details>
+      </article>
+
+      <!-- AdSense Slot -->
+
+      <section class="card" aria-label="관련 도구">
+        <p class="related-title">직접 계산해 보세요</p>
+        <div class="link-grid"><a class="link-card" href="../"><strong>2027 연말정산 계산기</strong><span>환급금·월세 세액공제·연금·카드 공제 시뮬레이터</span></a><a class="link-card" href="../salary-2027/"><strong>2027 실수령액 비교기</strong><span>연봉별 세후 월 실수령액 비교</span></a><a class="link-card" href="../welfare-2027/"><strong>2027 정부지원금 1분 진단기</strong><span>기준중위소득 %와 생계·의료·주거·교육급여 판정</span></a></div>
+        <p class="related-title" style="margin-top:18px;">이어서 읽으면 좋은 가이드</p>
+        <div class="link-grid"><a class="link-card" href="unemployment-benefit-2027.html"><strong>2027 실업급여(구직급여) 조건·상한액·하한액·수급기간 총정리</strong><span>실업급여 · 약 9분</span></a><a class="link-card" href="pension-irp-guide.html"><strong>연금저축·IRP 900만 원 세액공제 한도와 막판 절세 체크리스트</strong><span>절세 · 약 8분</span></a><a class="link-card" href="comprehensive-income-tax-njob.html"><strong>직장인 부업·N잡 3.3% 5월 종합소득세 신고 방법·절세 체크리스트</strong><span>세금 · 약 10분</span></a></div>
+        <p class="disclaimer">※ 이 가이드는 2026-12-24 기준으로 공개된 법령·고시·공식 안내를 정리한 참고용 정보입니다. 세법·제도와 신청 일정은 변경될 수 있으므로, 신청·신고 전 국세청 홈택스, 국세상담센터(126), 고용노동부(1350), 국민건강보험공단(1577-1000), 청약홈, 주소지 행정복지센터 등 공식 기관의 최신 안내를 확인하세요.</p>
+      </section>
+
+      <!-- AdSense Slot -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-brand">돈체크24</p>
+      <p>돈체크24는 세금·급여·지원금을 쉽게 계산해 보는 무료 정보 도구입니다. 입력값은 서버로 전송되지 않고 브라우저에서만 계산됩니다.</p>
+      <p>문의: <a href="mailto:winkja365@gmail.com">winkja365@gmail.com</a> · 확인일 2026-12-24</p>
+      <p>함께 보기: <a href="../">연말정산 계산기</a> · <a href="../salary-2027/">실수령액 비교기</a> · <a href="../welfare-2027/">지원금 진단기</a> · <a href="index.html">가이드 전체</a></p>
+      <p>※ 본 콘텐츠는 공개된 법령·공식 안내를 정리한 참고용 정보이며, 법적·세무적 확정 판단이 아닙니다. 신청·신고 전 공식 기관의 최신 안내를 확인하세요.</p>
+    </div>
+  </footer>
+</body>
+</html>

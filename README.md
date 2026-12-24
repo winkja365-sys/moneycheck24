@@ -25,7 +25,7 @@ side-project/yearend-tax-2027/
 ├── CNAME             # GitHub Pages 커스텀 도메인 (doncheck24.kr)
 ├── salary-2027/      # 2027 월급 실수령액·4대보험 비교기 (index.html · salary.js · tests/ · README.md)
 ├── welfare-2027/     # 2027 기준중위소득·정부지원금 진단기 (index.html · welfare.js · tests/)
-├── guides/           # 가이드 목록(index.html) + 가이드 5편 HTML
+├── guides/           # 가이드 목록(index.html) + 가이드 10편 HTML
 ├── tests/
 │   ├── verify.py     # 계산 엔진 검증(공식 예시 + 독립 구현 대조 300건)
 │   └── check_html.py # HTML 구조·SEO·가짜 DOM UI 렌더링 검증
