@@ -1,8 +1,8 @@
-# 🧮 머니체크24 — 2027 연말정산·월세 세액공제 계산기 (2026년 귀속)
+# 🧮 돈체크24 — 2027 연말정산·월세 세액공제 계산기 (2026년 귀속)
 
 **2026년 귀속(2027년 1~2월 정산) 기준**의 연말정산 환급금 시뮬레이터와 월세 세액공제 계산기, 그리고 SEO용 가이드·FAQ를 담은 **정적(static) 웹사이트**입니다. 빌드 도구나 백엔드가 필요 없고, 파일만 올리면 GitHub Pages·Cloudflare Pages에서 그대로 동작합니다.
 
-- 운영 사이트(Live): **https://winkja365-sys.github.io/moneycheck24/**
+- 운영 사이트(Live): **https://doncheck24.kr/**
 - GitHub 저장소: **https://github.com/winkja365-sys/moneycheck24** (public, GitHub Pages — `main` / `/`)
 - 문의 이메일: **winkja365@gmail.com**
 - 기준 확인일: **2026-12-24**
@@ -22,6 +22,7 @@ side-project/yearend-tax-2027/
 ├── contact.html      # 문의 (AdSense 승인 대비)
 ├── robots.txt        # 크롤링 규칙 + sitemap 위치
 ├── sitemap.xml       # 사이트맵 (운영 URL 12개 · lastmod 2026-12-24)
+├── CNAME             # GitHub Pages 커스텀 도메인 (doncheck24.kr)
 ├── salary-2027/      # 2027 월급 실수령액·4대보험 비교기 (index.html · salary.js · tests/ · README.md)
 ├── welfare-2027/     # 2027 기준중위소득·정부지원금 진단기 (index.html · welfare.js · tests/)
 ├── guides/           # 가이드 목록(index.html) + 가이드 5편 HTML
@@ -99,7 +100,7 @@ python3 tests/check_html.py  # HTML 구조·SEO·AdSense 슬롯 + 가짜 DOM UI 
 
 ## 5. 배포 (현재 GitHub Pages 운영 중 · 대안 Cloudflare Pages)
 
-> **현재 배포 상태**: `@winkja365-sys` 계정의 public 저장소 `moneycheck24` → GitHub Pages(`main` / `/`)로 배포되어 **https://winkja365-sys.github.io/moneycheck24/** 에서 서비스 중입니다. 브랜드명·canonical·og:url·JSON-LD·sitemap·robots·문의 이메일(`winkja365@gmail.com`)은 모두 운영 URL 기준으로 반영되어 있습니다.
+> **현재 배포 상태**: `@winkja365-sys` 계정의 public 저장소 `moneycheck24` → GitHub Pages(`main` / `/`)로 배포되어 커스텀 도메인 **https://doncheck24.kr/** (루트 `CNAME` = `doncheck24.kr`) 에서 서비스 중입니다. 브랜드명(`돈체크24`)·canonical·og:url·JSON-LD·sitemap·robots·문의 이메일(`winkja365@gmail.com`)은 모두 운영 URL 기준으로 반영되어 있습니다.
 
 ### A. Cloudflare Pages (대안 · 커스텀 도메인을 붙일 때 추천)
 1. Cloudflare 계정 → **Workers & Pages → Create → Pages → Direct Upload**
@@ -112,15 +113,16 @@ python3 tests/check_html.py  # HTML 구조·SEO·AdSense 슬롯 + 가짜 DOM UI 
 1. GitHub에 새 저장소(public) 생성 → 이 폴더의 파일을 push (기본 브랜치 `main`, 루트에 index.html) — 저장소: `winkja365-sys/moneycheck24`
 2. 저장소 **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `/ (root)` → Save**
 3. 1~2분 뒤 `https://<아이디>.github.io/<저장소>/`에서 확인
-4. 커스텀 도메인: Settings → Pages → Custom domain 입력 → DNS에 CNAME 레코드(`<아이디>.github.io`) 추가. 루트 도메인이면 A 레코드 4개(185.199.108~111.153) 사용, `CNAME` 파일을 루트에 추가(이 저장소의 `CNAME` 파일이 있으면 내용을 실제 도메인으로 바꾸세요).
+4. 커스텀 도메인: Settings → Pages → Custom domain 입력 → DNS에 CNAME 레코드(`<아이디>.github.io`) 추가. 루트 도메인이면 A 레코드 4개(185.199.108~111.153) 사용, `CNAME` 파일을 루트에 추가. **현재는 `CNAME` 파일에 `doncheck24.kr`이 설정되어 있고, 가비아 DNS에서 `doncheck24.kr` → `winkja365-sys.github.io`(CNAME)로 연결하면 됩니다.**
 
 ### 도메인·이메일을 바꿀 때
-현재 기준 URL은 `https://winkja365-sys.github.io/moneycheck24`, 문의 이메일은 `winkja365@gmail.com`입니다. 커스텀 도메인을 연결하면 아래처럼 일괄 치환합니다.
+현재 기준 URL은 `https://doncheck24.kr`(커스텀 도메인, `CNAME` = `doncheck24.kr`), 문의 이메일은 `winkja365@gmail.com`입니다. 도메인을 다시 바꾸려면 아래처럼 일괄 치환합니다.
 ```bash
-# 프로젝트 폴더에서 현재 URL을 새 도메인으로 바꿉니다
-grep -rl "winkja365-sys.github.io/moneycheck24" . | xargs sed -i 's|https://winkja365-sys.github.io/moneycheck24|https://실제도메인.com|g'
+# 프로젝트 폴더(.git 제외)에서 현재 URL을 새 도메인으로 바꿉니다
+grep -rl "https://doncheck24.kr" --exclude-dir=.git . | xargs sed -i 's|https://doncheck24.kr|https://새도메인.com|g'
+printf '새도메인.com\n' > CNAME
 ```
-대상: `index.html`(canonical·og:url·JSON-LD), `privacy.html`, `about.html`, `contact.html`, `sitemap.xml`, `robots.txt`
+대상: `index.html`(canonical·og:url·JSON-LD), `privacy.html`, `about.html`, `contact.html`, `salary-2027/index.html`, `welfare-2027/index.html`, `guides/*.html`, `sitemap.xml`, `robots.txt`, 그리고 운영 URL을 검증하는 테스트(`tests/check_html.py`, `salary-2027/tests/verify_salary.py`, `welfare-2027/tests/check_welfare_html.py`).
 문의 이메일은 `contact.html`·`privacy.html`·`about.html`의 `winkja365@gmail.com`을 바꿔 주세요.
 
 ### SEO 기본 세팅

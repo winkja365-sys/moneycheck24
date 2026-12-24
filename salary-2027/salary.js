@@ -1,5 +1,5 @@
 /*!
- * 머니체크24 — 2027 월급 실수령액·4대보험 비교 계산 엔진 (2026년 vs 2027년)
+ * 돈체크24 — 2027 월급 실수령액·4대보험 비교 계산 엔진 (2026년 vs 2027년)
  * - 의존성 없음. 브라우저 전역(window.SalaryCalc2027)과 Node/QuickJS(module.exports)에서 모두 동작.
  * - 기준 확인일: 2026-12-24
  *
@@ -44,7 +44,7 @@
 
   var RULES = {
     verifiedOn: '2026-12-24',
-    service: '머니체크24 2027 월급 실수령액·4대보험 비교기',
+    service: '돈체크24 2027 월급 실수령액·4대보험 비교기',
     nonTaxableMealLimit: 200000,
     localIncomeTaxRate: 0.10,
     childDeductionMonthly: { one: 20830, two: 45830, extraFromThird: 33330 },

@@ -151,9 +151,9 @@ check("AdSense 실제 광고/가짜 광고 없음", "adsbygoogle" not in re.sub(
 check("footer 고지 문구", "본 계산기는 2026년 귀속 기준 참고용 모의계산 도구이며, 최종 세액은 국세청 홈택스 기준으로 확정됩니다." in html)
 check("개인정보 문구", "입력값은 서버로 전송되지 않고 브라우저에서만 계산됩니다." in html)
 check("FAQ 6개 <details> 렌더링", html.count('<details class="faq"') == 6, str(html.count('<details class="faq"')))
-check("브랜드명 머니체크24 표시", "머니체크24" in html)
-check("canonical이 운영 URL을 가리킴", 'rel="canonical" href="https://winkja365-sys.github.io/moneycheck24/"' in html)
-check("외부 CDN/폰트 의존 없음", not re.search(r'(src|href)="https?://(?!winkja365-sys\.github\.io/moneycheck24)', html))
+check("브랜드명 돈체크24 표시", "돈체크24" in html)
+check("canonical이 운영 URL을 가리킴", 'rel="canonical" href="https://doncheck24.kr/"' in html)
+check("외부 CDN/폰트 의존 없음", not re.search(r'(src|href)="https?://(?!doncheck24\.kr)', html))
 check("calculator.js 참조", '<script src="calculator.js"></script>' in html)
 
 # 배포용 페이지 전체의 플레이스홀더 잔존 여부
@@ -164,12 +164,12 @@ for _fn in ["index.html", "privacy.html", "about.html", "contact.html", "robots.
     if "YOUR-DOMAIN" in _txt or "YOUR-EMAIL" in _txt:
         _placeholders.append(_fn)
 check("YOUR-DOMAIN/YOUR-EMAIL 플레이스홀더 없음", not _placeholders, str(_placeholders))
-check("운영 URL 반영(sitemap·robots)", all("https://winkja365-sys.github.io/moneycheck24" in open(os.path.join(ROOT, _fn), encoding="utf-8").read() for _fn in ["sitemap.xml", "robots.txt"]))
+check("운영 URL 반영(sitemap·robots)", all("https://doncheck24.kr" in open(os.path.join(ROOT, _fn), encoding="utf-8").read() for _fn in ["sitemap.xml", "robots.txt"]))
 _contact = open(os.path.join(ROOT, "contact.html"), encoding="utf-8").read()
 _privacy = open(os.path.join(ROOT, "privacy.html"), encoding="utf-8").read()
 _about = open(os.path.join(ROOT, "about.html"), encoding="utf-8").read()
 check("문의 이메일 반영(contact·privacy·about)", all("winkja365@gmail.com" in t for t in [_contact, _privacy, _about]))
-check("브랜드명 반영(contact·privacy·about)", all("머니체크24" in t for t in [_contact, _privacy, _about]))
+check("브랜드명 반영(contact·privacy·about)", all("돈체크24" in t for t in [_contact, _privacy, _about]))
 
 print("\n### 3. 인라인 JS 문법 + 가짜 DOM 실행")
 try:

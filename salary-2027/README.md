@@ -1,9 +1,9 @@
-# 💰 머니체크24 — 2027 월급 실수령액·4대보험 비교기 (2026년 vs 2027년)
+# 💰 돈체크24 — 2027 월급 실수령액·4대보험 비교기 (2026년 vs 2027년)
 
-2026년과 2027년의 4대보험료·근로소득 간이세액표를 반영해 **월 실수령액을 나란히 비교**하는 머니체크24의 두 번째 정적(static) 페이지입니다. 빌드 도구·백엔드·외부 CDN 없이 파일만 올리면 동작하며, 입력값은 브라우저에서만 계산됩니다.
+2026년과 2027년의 4대보험료·근로소득 간이세액표를 반영해 **월 실수령액을 나란히 비교**하는 돈체크24의 두 번째 정적(static) 페이지입니다. 빌드 도구·백엔드·외부 CDN 없이 파일만 올리면 동작하며, 입력값은 브라우저에서만 계산됩니다.
 
-- 병합 후 운영 경로: **https://winkja365-sys.github.io/moneycheck24/salary-2027/**
-- 홈 링크: `../` (머니체크24 홈 — 2027 연말정산·월세 세액공제 계산기)
+- 병합 후 운영 경로: **https://doncheck24.kr/salary-2027/**
+- 홈 링크: `../` (돈체크24 홈 — 2027 연말정산·월세 세액공제 계산기)
 - 문의 이메일: **winkja365@gmail.com**
 - 기준 확인일: **2026-12-24**
 - 이 폴더는 다른 작업(yearend-tax-2027)과 분리되어 있으며 **git push·외부 배포를 하지 않았습니다.** 메인 에이전트가 `moneycheck24/salary-2027/`로 복사해 병합하면 됩니다.
@@ -79,9 +79,9 @@ python3 tests/verify_salary.py
 
 ## 5. 병합·운영 메모
 
-- 병합: `moneycheck24` 저장소 루트에 `salary-2027/` 폴더로 이 폴더 내용을 복사하면 `https://winkja365-sys.github.io/moneycheck24/salary-2027/`에서 동작합니다. 페이지의 홈 링크(`../`)와 canonical·og:url·JSON-LD의 URL이 이미 병합 경로 기준입니다.
+- 병합: `moneycheck24` 저장소 루트에 `salary-2027/` 폴더로 이 폴더 내용을 복사하면 `https://doncheck24.kr/salary-2027/`에서 동작합니다. 페이지의 홈 링크(`../`)와 canonical·og:url·JSON-LD의 URL이 이미 병합 경로 기준입니다.
 - 루트 `index.html`(연말정산 계산기)에서 이 페이지로 가는 링크는 메인 에이전트가 병합 시 추가하세요(예: 헤더/푸터에 `salary-2027/`).
-- 병합 후 `sitemap.xml`에 `https://winkja365-sys.github.io/moneycheck24/salary-2027/`를 추가하는 것을 권장합니다.
+- 병합 후 `sitemap.xml`에 `https://doncheck24.kr/salary-2027/`를 추가하는 것을 권장합니다.
 
 ### 요율·표가 새로 공표되면 고칠 곳
 - **단일 진실 원천**: `salary.js`의 `RULES`(연도별 요율·최저임금)와 `WITHHOLDING_ROWS`/`WITHHOLDING_AT_10000`(간이세액표).

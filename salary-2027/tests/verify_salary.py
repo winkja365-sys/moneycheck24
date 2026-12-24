@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-머니체크24 — 2027 월급 실수령액·4대보험 비교기 검증 스크립트
+돈체크24 — 2027 월급 실수령액·4대보험 비교기 검증 스크립트
 
 1) salary.js 계산 엔진을 QuickJS 로 실행해 독립 구현(Python)과 대조
    - 공식 수치(요율·최저임금·기준소득월액 상·하한) 확인
@@ -608,11 +608,11 @@ missing = [l for l in an.labels if l not in an.ids]
 check("label for가 모두 실제 id를 가리킴", not missing, str(missing))
 check("<title>에 2027 월급 실수령액 계산기", "<title>" in html and "2027 월급 실수령액 계산기" in html)
 check("meta description 120자 이상", 'name="description"' in html and len(re.search(r'name="description" content="([^"]*)"', html).group(1)) >= 120)
-check("canonical이 병합 경로를 가리킴", 'rel="canonical" href="https://winkja365-sys.github.io/moneycheck24/salary-2027/"' in html)
+check("canonical이 병합 경로를 가리킴", 'rel="canonical" href="https://doncheck24.kr/salary-2027/"' in html)
 check("OG·트위터 메타", all(k in html for k in ['property="og:title"', 'property="og:description"', 'property="og:url"', 'name="twitter:card"']))
-check("홈 링크 ../ (머니체크24 홈)", html.count('href="../"') >= 2 and "머니체크24 홈" in html)
+check("홈 링크 ../ (돈체크24 홈)", html.count('href="../"') >= 2 and "돈체크24 홈" in html)
 check("script src salary.js", '<script src="salary.js"></script>' in html)
-check("외부 CDN·폰트 의존 없음", not re.search(r'(src|href)="https?://(?!winkja365-sys\.github\.io/moneycheck24)', html))
+check("외부 CDN·폰트 의존 없음", not re.search(r'(src|href)="https?://(?!doncheck24\.kr)', html))
 
 faq = None
 webapp = None
@@ -647,7 +647,7 @@ check("실제 광고 코드 없음(주석 자리만)", "adsbygoogle" not in stri
 check("FAQ <details> 6개", html.count('<details class="faq"') == 6, str(html.count('<details class="faq"')))
 check("프라이버시 문구", "입력값은 서버로 전송되지 않고 브라우저에서만 계산됩니다." in html)
 check("면책 고지", "참고용 모의계산 도구이며" in html and "실제 금액은 급여명세서와 국세청·4대사회보험 기준으로 확정됩니다." in html)
-check("브랜드 머니체크24·문의 이메일", "머니체크24" in html and "winkja365@gmail.com" in html)
+check("브랜드 돈체크24·문의 이메일", "돈체크24" in html and "winkja365@gmail.com" in html)
 check("2026년·2027년 요율 문구(4.75%→5.0%, 0.9994%)", "4.75%" in html and "5.0%" in html and "0.9994%" in html)
 check("최저임금 10,700원·2,236,300원 표기", "10,700원" in html and "2,236,300원" in html)
 check("2027년 간이세액표 미공표 안내", "공표 전" in html)

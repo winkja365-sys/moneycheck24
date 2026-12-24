@@ -135,7 +135,7 @@ print("\n### 2. SEO·메타·AdSense")
 check("<title> 존재 + 2027 기준중위소득", "<title>" in html and "2027 기준중위소득" in html)
 check("meta description 존재", 'name="description"' in html and len(html.split('name="description"')[1].split('>')[0]) > 80)
 check("Open Graph 태그", all(k in html for k in ['property="og:title"', 'property="og:description"', 'property="og:url"']))
-check("canonical 링크가 운영 URL", 'rel="canonical" href="https://winkja365-sys.github.io/moneycheck24/welfare-2027/"' in html)
+check("canonical 링크가 운영 URL", 'rel="canonical" href="https://doncheck24.kr/welfare-2027/"' in html)
 faq = None
 jsonld_ok = True
 for j in an.jsonld:
@@ -157,7 +157,7 @@ check("AdSense Slot 주석 3개 이상", len(ad_slots) >= 3, str(len(ad_slots)))
 check("AdSense 실제 광고/가짜 광고 없음",
       "adsbygoogle" not in re.sub(r'<!--[\s\S]*?-->', '', html) and "googlesyndication" not in html)
 check("개인정보 문구", "입력값은 서버로 전송되지 않고 브라우저에서만 계산됩니다." in html)
-check("브랜드명 머니체크24 표시", "머니체크24" in html)
+check("브랜드명 돈체크24 표시", "돈체크24" in html)
 check("공식 신청 링크(복지로·정부24·홈택스)", all(u in html for u in
       ["https://www.bokjiro.go.kr", "https://www.gov.kr", "https://www.hometax.go.kr"]))
 check("내부 링크(../, ../salary-2027/, ../guides/)", all(u in html for u in
